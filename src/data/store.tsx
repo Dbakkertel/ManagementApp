@@ -30,6 +30,13 @@ function load(): DB {
   return loadLocalSync() ?? seedDB()
 }
 
+/** Supabase-fouten zijn gewone objecten met .message, geen Error-instanties. */
+function errMsg(e: unknown): string {
+  if (e instanceof Error) return e.message
+  if (e && typeof e === 'object' && 'message' in e) return String((e as { message: unknown }).message)
+  return String(e)
+}
+
 export interface CloudStatus {
   enabled: boolean
   /** Gegevens uit de database binnen (in cloudmodus). */
@@ -139,7 +146,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         }
         setReady(true)
       })
-      .catch((e: unknown) => { if (alive) setError(e instanceof Error ? e.message : String(e)) })
+      .catch((e: unknown) => { if (alive) setError(errMsg(e)) })
     return () => { alive = false }
   }, [])
 
@@ -154,7 +161,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setSaving(true)
     persistence.save(prev, db)
       .then(() => setError(undefined))
-      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+      .catch((e: unknown) => setError(errMsg(e)))
       .finally(() => setSaving(false))
   }, [db, ready])
 
