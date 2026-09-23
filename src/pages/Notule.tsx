@@ -8,7 +8,6 @@ import { actieUpdates, opmerkingenIn, type ActieUpdate } from '../lib/notule'
 import { ConfirmDelete, STATUS_META, StatusDot, btnGhost, btnSecondary, EASE } from '../components/ui'
 import { QuickForm } from '../components/lanes/QuickForm'
 import { DateField } from '../components/fields'
-import { downloadNotulePdf } from '../lib/notulePdf'
 import { capitalize, formatLong, formatShort, formatTime } from '../lib/format'
 
 export default function Notule() {
@@ -94,7 +93,7 @@ export default function Notule() {
           <div className="flex items-center gap-2">
             <span className="mr-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-faint max-md:hidden"><Pencil className="size-3.5" />Klik op tekst om te bewerken</span>
             <button className={btnSecondary} onClick={copyText}>{copied ? <Check className="size-4 text-rose" strokeWidth={2.6} /> : <Copy className="size-4" />}{copied ? 'Gekopieerd' : 'Kopieer tekst'}</button>
-            <button className={btnSecondary} disabled={busy} onClick={async () => { setBusy(true); try { await downloadNotulePdf({ meeting: m, duration, acties, besluiten, sections: visible, restA, restB, restU }) } finally { setBusy(false) } }}>
+            <button className={btnSecondary} disabled={busy} onClick={async () => { setBusy(true); try { const { downloadNotulePdf } = await import('../lib/notulePdf'); await downloadNotulePdf({ meeting: m, duration, acties, besluiten, sections: visible, restA, restB, restU }) } finally { setBusy(false) } }}>
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}{busy ? 'PDF maken…' : 'Download PDF'}
             </button>
           </div>

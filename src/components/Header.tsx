@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CircleHelp, Clock, Flag, History, MonitorPlay, Play, Search, Square } from 'lucide-react'
+import { CircleHelp, Clock, Cloud, CloudAlert, CloudUpload, Flag, History, LogOut, MonitorPlay, Play, Search, Square } from 'lucide-react'
 import { useStore, buildSteps } from '../data/store'
 import type { Meeting } from '../types'
 import { EASE, SPRING, btnPrimary, btnGhost } from './ui'
 import { elapsed, formatShort, relativeDay } from '../lib/format'
 import { openCommandPalette } from './CommandPalette'
 import { DateField, Popover } from './fields'
+import { supabase } from '../lib/supabase'
 
 const isMac = typeof navigator !== 'undefined' && navigator.platform.toLowerCase().includes('mac')
 
@@ -73,6 +74,7 @@ export default function Header({
               </div>
 
               <div className="ml-auto flex shrink-0 items-center gap-2">
+                <CloudStatus />
                 <button onClick={onHelp} className={`${btnGhost} size-9 px-0`} title="Zo werkt de vergadertafel">
                   <CircleHelp className="size-[18px]" strokeWidth={2} />
                 </button>
@@ -167,6 +169,24 @@ function LiveBar({ meeting: m, onPresent, onEnd }: { meeting: Meeting; onPresent
         </motion.button>
       </div>
     </motion.div>
+  )
+}
+
+/** Alleen in cloudmodus: opslagstatus en uitloggen. */
+function CloudStatus() {
+  const { cloud } = useStore()
+  if (!cloud.enabled) return null
+  const Icon = cloud.error ? CloudAlert : cloud.saving ? CloudUpload : Cloud
+  const title = cloud.error ? `Niet opgeslagen: ${cloud.error}` : cloud.saving ? 'Opslaan…' : 'Alles opgeslagen in de gedeelde database'
+  return (
+    <span className="flex items-center gap-1">
+      <span className={`grid size-9 place-items-center ${cloud.error ? 'text-danger' : 'text-ink-faint'}`} title={title}>
+        <Icon className="size-[18px]" strokeWidth={2} />
+      </span>
+      <button onClick={() => supabase?.auth.signOut()} className={`${btnGhost} size-9 px-0`} title="Uitloggen">
+        <LogOut className="size-4" strokeWidth={2} />
+      </button>
+    </span>
   )
 }
 

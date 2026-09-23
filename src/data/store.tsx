@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type {
   Actie,
   ActieStatus,
@@ -12,14 +12,13 @@ import type {
   MeetingSection,
   Opmerking,
 } from '../types'
-import { seedDB, DB_VERSION } from './seed'
+import { seedDB } from './seed'
 import { todayISO, uid } from '../lib/format'
+import { loadLocalSync, persistence, saveLocalSync } from './persistence'
+import { cloudMode } from '../lib/supabase'
 
-// Datalaag: nu localStorage, later Supabase. Alle mutaties lopen via deze
-// interface zodat de UI niets weet van waar de data leeft.
-
-const STORAGE_KEY = 'vergaderapp.velserduin.v6'
-const LEGACY_KEY = 'vergaderapp.velserduin.v5'
+// Datalaag: alle mutaties lopen via deze interface zodat de UI niets weet van
+// waar de data leeft. Opslag zit in ./persistence (localStorage of Supabase).
 
 function plusDays(n: number): string {
   const d = new Date()
@@ -28,28 +27,17 @@ function plusDays(n: number): string {
 }
 
 function load(): DB {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) {
-      const parsed = JSON.parse(raw) as DB
-      if (parsed.version === DB_VERSION) return parsed
-    }
-    // Eerdere opzet zonder categoriekleuren: kleuren erbij, rest behouden
-    const legacy = localStorage.getItem(LEGACY_KEY)
-    if (legacy) {
-      const old = JSON.parse(legacy) as DB
-      const fresh = seedDB()
-      const colors = new Map(fresh.categories.map((c) => [c.id, c.color]))
-      return {
-        ...old,
-        version: DB_VERSION,
-        categories: old.categories.map((c, i) => ({ ...c, color: c.color ?? colors.get(c.id) ?? fresh.categories[i % fresh.categories.length].color })),
-      }
-    }
-  } catch {
-    // corrupt: opnieuw seeden
-  }
-  return seedDB()
+  return loadLocalSync() ?? seedDB()
+}
+
+export interface CloudStatus {
+  enabled: boolean
+  /** Gegevens uit de database binnen (in cloudmodus). */
+  ready: boolean
+  /** Laatste opslagfout, leeg als alles goed ging. */
+  error?: string
+  /** Er staat nog een schrijfactie open. */
+  saving: boolean
 }
 
 /** Eén stap in de vergadering: een vast onderdeel, of één agendapunt binnen een categorie. */
@@ -74,6 +62,7 @@ export function buildSteps(m: Meeting): Step[] {
 
 interface StoreAPI {
   db: DB
+  cloud: CloudStatus
   categories: Category[]
   category: (id: string | undefined) => Category | undefined
   /** Tint van een categorie; valt terug op warm grijs. */
@@ -125,14 +114,66 @@ const StoreContext = createContext<StoreAPI | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [db, setDb] = useState<DB>(load)
+  const [ready, setReady] = useState(!cloudMode)
+  const [error, setError] = useState<string | undefined>()
+  const [saving, setSaving] = useState(false)
+  // Laatst weggeschreven stand: het verschil hiermee gaat naar de database.
+  const lastSaved = useRef<DB | null>(null)
+  const lastSaveAt = useRef(0)
+  const dbRef = useRef(db)
+  dbRef.current = db
 
+  // Cloud: eerst laden. Lege database → de lokale (of seed-)data wordt de startstand.
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db))
-    } catch {
-      // opslag geblokkeerd: in-memory doorwerken
-    }
-  }, [db])
+    if (!cloudMode) return
+    let alive = true
+    persistence.load()
+      .then(async (remote) => {
+        if (!alive) return
+        if (remote) {
+          lastSaved.current = remote
+          setDb(remote)
+        } else {
+          await persistence.save(null, dbRef.current)
+          lastSaved.current = dbRef.current
+        }
+        setReady(true)
+      })
+      .catch((e: unknown) => { if (alive) setError(e instanceof Error ? e.message : String(e)) })
+    return () => { alive = false }
+  }, [])
+
+  // Elke wijziging wegschrijven: lokaal altijd (cache), in cloudmodus ook als verschil naar Supabase.
+  useEffect(() => {
+    saveLocalSync(db)
+    if (!cloudMode || !ready) return
+    const prev = lastSaved.current
+    if (prev === db) return
+    lastSaved.current = db
+    lastSaveAt.current = Date.now()
+    setSaving(true)
+    persistence.save(prev, db)
+      .then(() => setError(undefined))
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setSaving(false))
+  }, [db, ready])
+
+  // Wijzigingen van collega's: even wachten tot het rustig is, dan opnieuw laden.
+  useEffect(() => {
+    if (!cloudMode || !ready || !persistence.subscribe) return
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const unsubscribe = persistence.subscribe(() => {
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(async () => {
+        if (Date.now() - lastSaveAt.current < 2500) return // eigen schrijfactie
+        try {
+          const fresh = await persistence.load()
+          if (fresh) { lastSaved.current = fresh; setDb(fresh) }
+        } catch { /* volgende keer beter */ }
+      }, 1200)
+    })
+    return () => { if (timer) clearTimeout(timer); unsubscribe() }
+  }, [ready])
 
   const api = useMemo<StoreAPI>(() => {
     const patchMeeting = (id: string, fn: (m: Meeting) => Meeting) =>
@@ -142,6 +183,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     return {
       db,
+      cloud: { enabled: cloudMode, ready, error, saving },
       categories: db.categories,
       category: (id) => db.categories.find((c) => c.id === id),
       categoryColor: (id) => db.categories.find((c) => c.id === id)?.color ?? '#6E6259',
@@ -358,7 +400,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
       resetDemo: () => setDb(seedDB()),
     }
-  }, [db])
+  }, [db, ready, error, saving])
 
   return <StoreContext.Provider value={api}>{children}</StoreContext.Provider>
 }
