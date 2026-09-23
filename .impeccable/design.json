@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-16T13:30:00+02:00",
+  "title": "Design System: Vergaderen · Velserduin",
+  "extensions": {
+    "colorMeta": {
+      "forest": { "role": "primary", "displayName": "Forest", "canonical": "#0f3a2a", "tonalRamp": ["oklch(18% 0.05 160)", "oklch(26% 0.06 160)", "oklch(34% 0.07 160)", "oklch(44% 0.08 160)", "oklch(56% 0.07 160)", "oklch(70% 0.06 160)", "oklch(84% 0.04 160)", "oklch(95% 0.02 160)"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "#f3f1e9" },
+      "amber": { "role": "secondary", "displayName": "Amber (besluiten)", "canonical": "#96660f", "tonalRamp": ["oklch(24% 0.05 80)", "oklch(34% 0.07 80)", "oklch(44% 0.09 80)", "oklch(54% 0.09 80)", "oklch(64% 0.08 80)", "oklch(76% 0.06 80)", "oklch(87% 0.04 80)", "oklch(95% 0.02 80)"] },
+      "ink": { "role": "neutral", "displayName": "Groene inkt", "canonical": "#16211b" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Geist 700)", "purpose": "Paginatitels, agendapunt op het podium, presentatiemodus." },
+      "document": { "displayName": "Document (Geist)", "purpose": "Notuletekst en het live Besproken-veld." },
+      "body": { "displayName": "Body (Geist)", "purpose": "Alle UI-tekst, tabular numerals." }
+    },
+    "shadows": [
+      { "name": "lift", "value": "0 1px 2px rgb(15 33 25 / 0.05), 0 8px 24px -12px rgb(15 33 25 / 0.16)", "purpose": "Rustende kaarten." },
+      { "name": "float", "value": "0 2px 4px rgb(15 33 25 / 0.06), 0 16px 40px -16px rgb(15 33 25 / 0.24)", "purpose": "Hover, ⌘K-overlay, drawer." }
+    ],
+    "motion": [
+      { "name": "ease-out-strong", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Alle micro-interacties (150ms) en stapwissels (280-300ms)." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primaire knop",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Forest-vlak met bone tekst; de ene hoofdactie per scherm.",
+      "html": "<button class=\"ds-btn-primary\">Vergadering starten</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #0f3a2a; color: #f3f1e9; border: none; border-radius: 12px; padding: 10px 20px; font-family: 'Geist Variable', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgb(15 33 25 / 0.05), 0 8px 24px -12px rgb(15 33 25 / 0.16); transition: background 0.15s cubic-bezier(0.23,1,0.32,1), transform 0.15s cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary:hover { background: #0a2b1f; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #176043; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secundaire knop",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Wit met hairline voor nevenacties.",
+      "html": "<button class=\"ds-btn-secondary\">Agenda aanpassen</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #16211b; border: 1px solid #c6cbbd; border-radius: 12px; padding: 8px 16px; font-family: 'Geist Variable', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.15s cubic-bezier(0.23,1,0.32,1); } .ds-btn-secondary:hover { border-color: #64716a; background: #f5f4ef; } .ds-btn-secondary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Statuspil",
+      "kind": "chip",
+      "description": "Enige pill-vorm: Open (wit + rand), In uitvoering (forest-soft), Afgerond (gedempt).",
+      "html": "<span class=\"ds-pill ds-pill-doing\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>In uitvoering</span> <span class=\"ds-pill ds-pill-open\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>Open</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 4px 10px; font-family: 'Geist Variable', system-ui, sans-serif; font-size: 12px; font-weight: 600; margin-right: 6px; } .ds-pill-doing { background: #dce9e0; color: #0a2b1f; } .ds-pill-open { background: #ffffff; color: #46554c; border: 1px solid #c6cbbd; }"
+    },
+    {
+      "name": "Invoerveld",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Wit veld met hairline en forest focus-ring.",
+      "html": "<input class=\"ds-input\" placeholder=\"Wat moet er gebeuren?\" />",
+      "css": ".ds-input { width: 100%; background: #ffffff; color: #16211b; border: 1px solid #e1e3da; border-radius: 12px; padding: 10px 14px; font-family: 'Geist Variable', system-ui, sans-serif; font-size: 14px; } .ds-input::placeholder { color: #64716a; } .ds-input:focus { outline: none; border-color: #176043; box-shadow: 0 0 0 2px rgb(23 96 67 / 0.15); }"
+    },
+    {
+      "name": "Vergaderkop (twee tonen)",
+      "kind": "custom",
+      "description": "Signatuur: forest-kop met bone knop, witte lijst eronder — de hero van het overzicht.",
+      "html": "<div class=\"ds-hero\"><div class=\"ds-hero-top\"><p class=\"ds-hero-when\">Morgen · donderdag 17 september</p><p class=\"ds-hero-title\">MT-overleg Velserduin</p><button class=\"ds-hero-btn\">Vergadering starten</button></div><div class=\"ds-hero-list\">1&nbsp;&nbsp;Opening &amp; mededelingen</div></div>",
+      "css": ".ds-hero { border-radius: 16px; overflow: hidden; background: #ffffff; box-shadow: 0 1px 2px rgb(15 33 25 / 0.05), 0 8px 24px -12px rgb(15 33 25 / 0.16); font-family: 'Geist Variable', system-ui, sans-serif; } .ds-hero-top { background: #0f3a2a; color: #f3f1e9; padding: 24px 28px; } .ds-hero-when { margin: 0; font-size: 13px; font-weight: 600; color: #c2d1c6; } .ds-hero-title { margin: 4px 0 16px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; } .ds-hero-btn { background: #f3f1e9; color: #0f3a2a; border: none; border-radius: 12px; padding: 10px 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: transform 0.15s cubic-bezier(0.23,1,0.32,1); } .ds-hero-btn:hover { transform: scale(1.03); } .ds-hero-list { padding: 14px 28px; font-size: 15px; color: #16211b; border-top: 1px solid #e1e3da; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Het groene huis",
+    "overview": "Diep dennengroen draagt de identiteit: zijbalk, primaire knoppen, vergaderkop en presentatiepodium zijn hetzelfde bos-groen, met bot-wit als tegenkleur. Amber bestaat uitsluitend als betekenis (besluiten, waarschuwingen). Eén sans (Geist) doet alles; hiërarchie komt uit gewicht en maat. Gebouwd voor maandelijks gebruik: elk scherm heroriënteert direct.",
+    "keyCharacteristics": [
+      "Forest-groen draagt: zijbalk, knoppen, vergaderkop, presentatiemodus",
+      "Bone als tegenkleur op groen; nooit puur wit op groen",
+      "Eén sans (Geist), zware strakke koppen",
+      "12px-hoeken; statuschips zijn de enige pills",
+      "Amber = besluit/waarschuwing; terracotta = gevaar"
+    ],
+    "rules": [
+      { "name": "De Groene-Huis-Regel", "body": "Forest verschijnt als vlak of als forest-mid tekstaccent; de pagina blijft bot-wit papier waar groen op staat.", "section": "colors" },
+      { "name": "De Amber-Betekenis-Regel", "body": "Amber en terracotta verschijnen alleen met hun betekenis.", "section": "colors" },
+      { "name": "De Eén-Stem-Regel (type)", "body": "Geen tweede letterfamilie; nadruk uit gewicht en maat.", "section": "typography" },
+      { "name": "De Twee-Schaduwen-Regel", "body": "Alleen lift en float bestaan.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do gebruik bone (nooit zuiver wit) op forest-vlakken.",
+      "Do houd micro-interacties op 150ms met cubic-bezier(0.23,1,0.32,1).",
+      "Do leg alles inline vast; enige overlays zijn ⌘K, de agenda-drawer en presentatiemodus.",
+      "Do geef elke lijst een lege-staat met icoon, titel en één hulpzin."
+    ],
+    "donts": [
+      "Don't introduceer pills buiten statuschips en voortgangssegmenten.",
+      "Don't gebruik amber of terracotta zonder betekenis.",
+      "Don't voeg een tweede letterfamilie of warme grijstinten toe.",
+      "Don't zet centrale modals in buiten ⌘K."
+    ]
+  }
+}

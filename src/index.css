@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm Zorgbalans: crème papier, pruim-donker, huisstijlroze als accent */
+  --color-ground: #fbf6f4;
+  --color-ground-deep: #f3eae7;
+  --color-surface: #ffffff;
+
+  --color-ink: #2a1f24;
+  --color-ink-soft: #5f5157;
+  --color-ink-faint: #736469;
+
+  --color-line: #ece1de;
+  --color-line-strong: #d8cac6;
+  /* Hulplijnen van het vel: haarlijn en het iets sterkere hoekvierkantje */
+  --color-hair: rgb(42 31 36 / 0.11);
+  --color-hair-strong: rgb(42 31 36 / 0.32);
+
+  --color-rose: #ed1c58;
+  --color-rose-deep: #c8114a;
+  --color-rose-soft: #fde3eb;
+  --color-rose-wash: #fff4f7;
+
+  --color-plum: #7a1b4c;
+  --color-plum-deep: #3b1229;
+  --color-plum-soft: #f4e2eb;
+  --color-blush: #fbe7ee;
+  --color-blush-dim: #d9aebf;
+
+  --color-danger: #b4451f;
+  --color-danger-soft: #fbe6dc;
+  --color-ok: #276a44;
+  --color-ok-soft: #e1f0e6;
+
+  /* Neutrale, gelaagde schaduwen (klein / middel / groot). Alleen voor wat echt zweeft. */
+  --shadow-lift: 0px 2px 3px -1px rgb(0 0 0 / 0.1), 0px 1px 0px 0px rgb(25 28 33 / 0.02), 0px 0px 0px 1px rgb(25 28 33 / 0.08);
+  --shadow-float: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06);
+  --shadow-deep: 0 2.8px 2.2px rgb(0 0 0 / 0.034), 0 6.7px 5.3px rgb(0 0 0 / 0.048), 0 12.5px 10px rgb(0 0 0 / 0.06), 0 22.3px 17.9px rgb(0 0 0 / 0.072), 0 41.8px 33.4px rgb(0 0 0 / 0.086), 0 100px 80px rgb(0 0 0 / 0.12);
+  --shadow-glow: 0 0 0 3px rgb(237 28 88 / 0.18);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html { scrollbar-gutter: stable; }
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection { background: var(--color-rose-soft); }
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.bg-plum-deep :focus-visible,
+.bg-plum :focus-visible,
+.bg-ink :focus-visible {
+  outline-color: var(--color-blush);
+}
+
+textarea { field-sizing: content; }
+
+/* Dunne, warme scrollbars in de banen */
+.lane-scroll { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-sheet { box-shadow: none !important; border: none !important; max-width: none !important; padding: 0 !important; }
+}
