@@ -3,7 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { MotionConfig } from 'framer-motion'
 import { StoreProvider, useStore } from './data/store'
 import CommandPalette from './components/CommandPalette'
-import AuthGate from './components/AuthGate'
 import Splash from './components/Splash'
 import Tafel from './pages/Tafel'
 import Notule from './pages/Notule'
@@ -27,7 +26,6 @@ function Ready({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <AuthGate>
       <StoreProvider>
         <MotionConfig reducedMotion="user">
         <BrowserRouter>
@@ -43,6 +41,5 @@ export default function App() {
         </BrowserRouter>
         </MotionConfig>
       </StoreProvider>
-    </AuthGate>
   )
 }

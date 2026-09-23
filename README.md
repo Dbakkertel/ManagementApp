@@ -13,11 +13,12 @@ Draait op http://localhost:5180. Zonder Supabase-instellingen staat de data in l
 
 ## Supabase (gedeelde database)
 
-1. Maak een Supabase-project en voer `supabase/schema.sql` uit in de SQL-editor (tabellen, toegang voor ingelogde gebruikers, realtime).
-2. Maak onder **Authentication → Users** een account per MT-lid aan (e-mail + wachtwoord, "auto confirm").
-3. Zet de sleutels uit **Project Settings → API** in `.env.local` (zie `.env.example`):
+1. Maak een Supabase-project en voer `supabase/schema.sql` uit in de SQL-editor (tabellen, toegang, realtime).
+2. Zet de sleutels uit **Project Settings → API** in `.env.local` (zie `.env.example`):
    `VITE_SUPABASE_URL` en `VITE_SUPABASE_ANON_KEY`.
-4. Start de app: je ziet een inlogscherm. Bij de eerste keer inloggen op een lege database wordt de lokale data (of de demodata) automatisch overgezet.
+3. Herstart de dev-server. Bij de eerste start op een lege database wordt de lokale data (of de demodata) automatisch overgezet.
+
+Er is bewust **geen inlogscherm**: iedereen met de link kan lezen en schrijven. Deel de link dus alleen binnen het MT. Wil je later toch inloggen, zet dan in `schema.sql` de policies op `to authenticated` en voeg Supabase Auth toe.
 
 De datalaag zit in `src/data/persistence.ts`: dezelfde interface voor localStorage en Supabase. Wijzigingen worden als verschil per tabel weggeschreven; wijzigingen van collega's komen via realtime binnen.
 

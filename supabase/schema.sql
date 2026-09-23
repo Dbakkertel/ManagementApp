@@ -86,12 +86,13 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
--- Toegang: alleen ingelogde gebruikers (accounts maak je aan onder Authentication → Users).
+-- Toegang: zonder inloggen. Iedereen met de app-link (en dus de anon key) mag lezen en schrijven.
+-- Wil je later toch inloggen, verander dan 'to anon, authenticated' in 'to authenticated'.
 do $$ declare t text; begin
   foreach t in array array['settings','categories','agendapunten','acties','besluiten','meetings'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "mt-leden" on public.%I', t);
-    execute format('create policy "mt-leden" on public.%I for all to authenticated using (true) with check (true)', t);
+    execute format('create policy "mt-leden" on public.%I for all to anon, authenticated using (true) with check (true)', t);
   end loop;
 end $$;
 
