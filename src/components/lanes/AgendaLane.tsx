@@ -21,6 +21,8 @@ function StandingAgenda() {
   const { db, addAgendapunt, reorderCategories, categoryColor } = useStore()
   const { openDetail, focusCategoryId, setFocusCategory } = useTafel()
   const [addingIn, setAddingIn] = useState<string | null>(null)
+  // Plusje in de baankop: nieuw punt met categoriekeuze (het plusje bij een categorie kiest die categorie al)
+  const [addingTop, setAddingTop] = useState(false)
   const [isOpen, setOpen] = useOpenGroups('agenda')
   const open = db.agendapunten.filter((p) => p.status === 'open')
   const allCats = db.categories.filter((c) => !c.fixed)
@@ -34,11 +36,30 @@ function StandingAgenda() {
       subtitle="Wat op tafel ligt · klik een categorie open, sleep om te ordenen"
       count={focusCategoryId ? `${open.filter((p) => p.categoryId === focusCategoryId).length} in beeld` : `${open.length} ${open.length === 1 ? 'punt' : 'punten'}`}
       actions={
-        <button onClick={() => setAddingIn(addingIn ? null : (cats[0]?.id ?? null))} className={`${iconBtn} size-8`} title="Agendapunt toevoegen">
+        <button onClick={() => { setAddingIn(null); setAddingTop((v) => !v) }} className={`${iconBtn} size-8 ${addingTop ? 'bg-ground-deep text-ink' : ''}`} title="Agendapunt toevoegen">
           <Plus className="size-4" strokeWidth={2.25} />
         </button>
       }
     >
+      <AnimatePresence initial={false}>
+        {addingTop && (
+          <QuickForm
+            key="top"
+            label="Nieuw agendapunt"
+            placeholder="Waar gaat het over?"
+            extraPlaceholder="Ingebracht door (optioneel)"
+            withCategory
+            defaultCategoryId={focusCategoryId ?? cats[0]?.id}
+            onCancel={() => setAddingTop(false)}
+            onSubmit={(v) => {
+              const categoryId = v.categoryId ?? cats[0]?.id ?? 'c-overig'
+              addAgendapunt({ title: v.title, categoryId, ingebrachtDoor: v.extra || undefined })
+              setOpen(categoryId, true)
+              setAddingTop(false)
+            }}
+          />
+        )}
+      </AnimatePresence>
       {!focusCategoryId && <FixedRow name="Opening & mededelingen" />}
       <Reorder.Group axis="y" values={allCats.map((c) => c.id)} onReorder={reorderCategories} className="relative">
         {cats.map((c) => (
