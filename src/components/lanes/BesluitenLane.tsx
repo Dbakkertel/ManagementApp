@@ -56,7 +56,7 @@ export default function BesluitenLane() {
             label={activeMeetingId ? 'Besluit uit dit overleg' : 'Nieuw besluit'}
             placeholder="Wat is besloten?"
             extraPlaceholder="Onderbouwing (optioneel)"
-            withCategory={!activeMeetingId}
+            withCategory
             defaultCategoryId={currentCategoryId}
             onCancel={() => setAdding(false)}
             onSubmit={(v) => {

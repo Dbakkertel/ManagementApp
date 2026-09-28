@@ -78,7 +78,7 @@ export default function ActiesLane() {
             placeholder="Wat moet er gebeuren?"
             extraPlaceholder="Door — bijv. Ineke of Teammanagers"
             withDate
-            withCategory={!activeMeetingId}
+            withCategory
             defaultCategoryId={currentCategoryId}
             onCancel={() => setAdding(false)}
             onSubmit={(v) => {
