@@ -251,7 +251,7 @@ export function SelectField<T extends string>({
         <span className="truncate">{current?.label ?? placeholder}</span>
         <ChevronsUpDown className={`size-3.5 shrink-0 text-ink-faint ${variant === 'field' ? 'ml-auto' : ''}`} strokeWidth={2} />
       </button>
-      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} align={align} width={Math.max(220, Math.min(320, (anchor?.offsetWidth ?? 220)))}>
+      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} align={align} width={Math.max(220, Math.min(480, (anchor?.offsetWidth ?? 220)))}>
         <ul role="listbox" className="max-h-72 overflow-y-auto">
           {options.map((o, i) => {
             const sel = o.id === value

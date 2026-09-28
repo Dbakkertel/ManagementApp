@@ -66,9 +66,9 @@ export default function CommandPalette() {
             <div className="overflow-hidden rounded-2xl bg-surface shadow-float">
               <div className="flex items-center gap-3 border-b border-line px-4">
                 <Search className="size-4 shrink-0 text-ink-faint" strokeWidth={2.2} />
-                <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onInputKey} placeholder="Zoek agendapunt, actie, besluit of notule…" role="combobox" aria-expanded="true" aria-controls="cmdk-lijst" aria-activedescendant={items[cursor] ? `cmdk-optie-${cursor}` : undefined} className="w-full bg-transparent py-3.5 text-[15px] text-ink placeholder:text-ink-faint focus:outline-none" />
+                <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onInputKey} placeholder="Zoek agendapunt, actie, besluit of notule…" role="combobox" aria-expanded="true" aria-controls="cmdk-lijst" aria-activedescendant={items[cursor] ? `cmdk-optie-${cursor}` : undefined} className="w-full bg-transparent py-3.5 text-[15px] text-ink placeholder:text-ink-faint focus:outline-none focus-visible:outline-none" />
               </div>
-              <ul ref={listRef} id="cmdk-lijst" role="listbox" className="max-h-80 overflow-y-auto p-1.5">
+              <ul ref={listRef} id="cmdk-lijst" role="listbox" className="lane-scroll max-h-80 overflow-y-auto p-1.5">
                 {items.length === 0 && <li className="px-3 py-8 text-center text-sm text-ink-faint">Niets gevonden voor “{query}”.</li>}
                 {items.map((item, i) => {
                   const Icon = item.icon

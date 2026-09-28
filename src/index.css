@@ -67,6 +67,12 @@ body {
 .bg-ink :focus-visible {
   outline-color: var(--color-blush);
 }
+/* Tekstvelden tonen focus al met hun eigen ring of achtergrond; geen tweede (rode) rand eromheen */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
 
 textarea { field-sizing: content; }
 
