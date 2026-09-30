@@ -175,7 +175,7 @@ function NotuleDoc({ d }: { d: NotuleData }) {
         )}
 
         <View style={s.footer} fixed>
-          <Text>MT Velserduin · notule {formatShort(m.date)} · ontwikkeld door Daan Bakker & Nick Hollenberg</Text>
+          <Text>MT Velserduin · notule {formatShort(m.date)}</Text>
           <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
         </View>
       </Page>

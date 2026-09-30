@@ -9,7 +9,7 @@ import { ConfirmDelete, STATUS_META, StatusDot, btnGhost, btnSecondary, EASE } f
 import { QuickForm } from '../components/lanes/QuickForm'
 import { DateField } from '../components/fields'
 import { capitalize, formatLong, formatShort, formatTime } from '../lib/format'
-import { BrandMark, CREDITS } from '../components/Brand'
+import { BrandMark } from '../components/Brand'
 
 export default function Notule() {
   const { id } = useParams()
@@ -152,10 +152,7 @@ export default function Notule() {
               <Updated list={restU} m={m} />
             </section>
           )}
-          <footer className="flex flex-wrap justify-between gap-x-4 gap-y-1 pt-6 text-xs text-ink-faint">
-            <span>Automatisch opgesteld tijdens het overleg · MT Velserduin</span>
-            <span className="text-ink-faint/80">Ontwikkeld door {CREDITS}</span>
-          </footer>
+          <footer className="pt-6 text-xs text-ink-faint">Automatisch opgesteld tijdens het overleg · MT Velserduin</footer>
         </article>
       </div>
     </div>
