@@ -1,4 +1,4 @@
-import { Document, Font, Page, StyleSheet, Text, View, pdf } from '@react-pdf/renderer'
+import { Document, Font, Image, Page, StyleSheet, Text, View, pdf } from '@react-pdf/renderer'
 import geist400 from '@fontsource/geist/files/geist-latin-400-normal.woff?url'
 import geist600 from '@fontsource/geist/files/geist-latin-600-normal.woff?url'
 import geist700 from '@fontsource/geist/files/geist-latin-700-normal.woff?url'
@@ -45,10 +45,14 @@ const s = StyleSheet.create({
   boxMeta: { fontSize: 9, color: C.faint, marginTop: 1 },
   opm: { fontSize: 9.5, color: C.soft, marginTop: 3, paddingLeft: 7, borderLeftWidth: 1.2, borderLeftColor: '#f0b9c9' },
   updHead: { fontSize: 7.5, fontWeight: 600, color: C.faint, marginTop: 8 },
-  footer: { position: 'absolute', left: 54, right: 54, bottom: 28, flexDirection: 'row', justifyContent: 'space-between', fontSize: 8.5, color: C.faint },
+  // Vanaf de bovenkant geplaatst: met 'bottom' + regelhoogte op de pagina verdwijnt een vaste voet in react-pdf.
+  // A4 is 841.89pt hoog; dit zet de voet ~28pt boven de onderrand.
+  footer: { position: 'absolute', left: 54, right: 54, top: 802, flexDirection: 'row', justifyContent: 'space-between', fontSize: 8.5, color: C.faint },
 })
 
 export interface NotuleData {
+  /** Zorgbalans-logo als PNG-dataURL (optioneel) */
+  logo?: string | null
   meeting: Meeting
   duration: number | null
   acties: Actie[]
@@ -123,12 +127,17 @@ function NotuleDoc({ d }: { d: NotuleData }) {
   return (
     <Document title={`Notule ${m.title} ${m.date}`} author="MT Velserduin" language="nl">
       <Page size="A4" style={s.page}>
-        <Text style={s.kicker}>Notule</Text>
-        <Text style={s.title}>{m.title}</Text>
-        <Text style={s.meta}>
-          {capitalize(formatLong(m.date))}
-          {m.endedAt ? ` · ${formatTime(m.startedAt)}–${formatTime(m.endedAt)} uur (${d.duration} min)` : ''}
-        </Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
+          <View style={{ flex: 1 }}>
+            <Text style={s.kicker}>Notule</Text>
+            <Text style={s.title}>{m.title}</Text>
+            <Text style={s.meta}>
+              {capitalize(formatLong(m.date))}
+              {m.endedAt ? ` · ${formatTime(m.startedAt)}–${formatTime(m.endedAt)} uur (${d.duration} min)` : ''}
+            </Text>
+          </View>
+          {d.logo ? <Image src={d.logo} style={{ width: 46, height: 46 }} /> : null}
+        </View>
         <View style={s.counts}>
           <Text>{d.acties.length} {d.acties.length === 1 ? 'actie' : 'acties'}</Text>
           <Text>{d.besluiten.length} {d.besluiten.length === 1 ? 'besluit' : 'besluiten'}</Text>
@@ -166,7 +175,7 @@ function NotuleDoc({ d }: { d: NotuleData }) {
         )}
 
         <View style={s.footer} fixed>
-          <Text>MT Velserduin · notule {formatShort(m.date)}</Text>
+          <Text>MT Velserduin · notule {formatShort(m.date)} · ontwikkeld door Daan Bakker & Nick Hollenberg</Text>
           <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
         </View>
       </Page>

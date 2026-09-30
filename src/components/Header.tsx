@@ -8,6 +8,7 @@ import { EASE, SPRING, btnPrimary, btnGhost } from './ui'
 import { elapsed, formatShort, relativeDay } from '../lib/format'
 import { openCommandPalette } from './CommandPalette'
 import { DateField, Popover } from './fields'
+import { BrandMark } from './Brand'
 
 const isMac = typeof navigator !== 'undefined' && navigator.platform.toLowerCase().includes('mac')
 
@@ -34,7 +35,7 @@ export default function Header({
       <div className="mx-auto flex h-16 max-w-[93.75rem] items-center gap-6 px-6 max-md:gap-3 max-md:px-4">
         {/* Merk */}
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-lg bg-rose text-base font-extrabold text-white shadow-lift">V</span>
+          <BrandMark className="size-9" />
           <span className="max-md:hidden">
             <span className="block text-sm leading-tight font-bold">MT Velserduin</span>
             <span className="block text-[0.6875rem] leading-tight text-ink-faint">Actie- & besluitenlijst</span>

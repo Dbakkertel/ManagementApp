@@ -9,6 +9,7 @@ import { ConfirmDelete, STATUS_META, StatusDot, btnGhost, btnSecondary, EASE } f
 import { QuickForm } from '../components/lanes/QuickForm'
 import { DateField } from '../components/fields'
 import { capitalize, formatLong, formatShort, formatTime } from '../lib/format'
+import { BrandMark, CREDITS } from '../components/Brand'
 
 export default function Notule() {
   const { id } = useParams()
@@ -93,7 +94,7 @@ export default function Notule() {
           <div className="flex items-center gap-2">
             <span className="mr-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-faint max-md:hidden"><Pencil className="size-3.5" />Klik op tekst om te bewerken</span>
             <button className={btnSecondary} onClick={copyText}>{copied ? <Check className="size-4 text-rose" strokeWidth={2.6} /> : <Copy className="size-4" />}{copied ? 'Gekopieerd' : 'Kopieer tekst'}</button>
-            <button className={btnSecondary} disabled={busy} onClick={async () => { setBusy(true); try { const { downloadNotulePdf } = await import('../lib/notulePdf'); await downloadNotulePdf({ meeting: m, duration, acties, besluiten, sections: visible, restA, restB, restU }) } finally { setBusy(false) } }}>
+            <button className={btnSecondary} disabled={busy} onClick={async () => { setBusy(true); try { const [{ downloadNotulePdf }, { logoPngDataUrl }] = await Promise.all([import('../lib/notulePdf'), import('../components/Brand')]); const logo = await logoPngDataUrl(); await downloadNotulePdf({ logo, meeting: m, duration, acties, besluiten, sections: visible, restA, restB, restU }) } finally { setBusy(false) } }}>
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}{busy ? 'PDF maken…' : 'Download PDF'}
             </button>
           </div>
@@ -107,7 +108,8 @@ export default function Notule() {
         )}
 
         <article className="print-sheet rounded-3xl bg-surface px-12 py-12 shadow-lift max-md:px-6 max-md:py-8">
-          <header className="border-b-2 border-ink pb-6">
+          <header className="relative border-b-2 border-ink pb-6">
+            <BrandMark className="absolute top-0 right-0 size-14 max-md:size-11" />
             <p className="text-sm font-bold text-rose-deep">Notule</p>
             <Editable value={m.title} onSave={(t) => updateMeeting(m.id, { title: t })} className="mt-1 text-4xl font-bold tracking-tight" />
             <p className="mt-2 flex flex-wrap items-center gap-x-2 text-ink-soft">
@@ -150,7 +152,10 @@ export default function Notule() {
               <Updated list={restU} m={m} />
             </section>
           )}
-          <footer className="pt-6 text-xs text-ink-faint">Automatisch opgesteld tijdens het overleg · MT Velserduin</footer>
+          <footer className="flex flex-wrap justify-between gap-x-4 gap-y-1 pt-6 text-xs text-ink-faint">
+            <span>Automatisch opgesteld tijdens het overleg · MT Velserduin</span>
+            <span className="text-ink-faint/80">Ontwikkeld door {CREDITS}</span>
+          </footer>
         </article>
       </div>
     </div>
