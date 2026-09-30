@@ -84,7 +84,7 @@ export default function Presentation({ meeting, onExit }: { meeting: Meeting; on
 
       <div className="flex items-center justify-between px-10 pb-8">
         <button onClick={onExit} className="cursor-pointer rounded-xl border border-white/25 px-4 py-2 text-sm font-semibold text-blush transition-colors duration-150 hover:bg-white/10">
-          Terug naar notuleren <span className="ml-2 rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold">ESC</span>
+          Terug naar notuleren <span className="ml-2 rounded-md bg-white/10 px-1.5 py-0.5 text-[0.625rem] font-bold">ESC</span>
         </button>
         <Timer startedAt={m.startedAt} />
         <div className="flex gap-2">

@@ -72,15 +72,15 @@ export default function MeetingsPanel({ open, onClose }: { open: boolean; onClos
             dragElastic={{ left: 0, right: 0.9 }}
             dragMomentum={false}
             onDragEnd={onDragEnd}
-            className="fixed inset-y-3 right-3 z-40 flex w-[min(460px,calc(100%-1.5rem))] flex-col rounded-[1.5rem] bg-ground-deep/70 p-1.5 shadow-deep backdrop-blur-xl max-md:inset-y-0 max-md:right-0 max-md:w-full max-md:rounded-none max-md:p-0"
+            className="fixed inset-y-3 right-3 z-40 flex w-[min(28.75rem,calc(100%-1.5rem))] flex-col rounded-[1.5rem] bg-ground-deep/70 p-1.5 shadow-deep backdrop-blur-xl max-md:inset-y-0 max-md:right-0 max-md:w-full max-md:rounded-none max-md:p-0"
           >
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.125rem] bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] max-md:rounded-none">
               <div className="shrink-0 border-b border-line bg-ground px-6 pt-5 pb-4">
                 <div className="flex items-center gap-2">
                   <span className="grid size-8 place-items-center rounded-[0.625rem] bg-ink text-blush"><History className="size-4" strokeWidth={2.2} /></span>
                   <div className="min-w-0">
-                    <h2 className="text-[17px] leading-tight font-bold tracking-tight">Eerdere overleggen</h2>
-                    <p className="text-[12px] text-ink-faint">{past.length} {past.length === 1 ? 'notule' : 'notulen'} · klik om terug te lezen</p>
+                    <h2 className="text-[1.0625rem] leading-tight font-bold tracking-tight">Eerdere overleggen</h2>
+                    <p className="text-[0.75rem] text-ink-faint">{past.length} {past.length === 1 ? 'notule' : 'notulen'} · klik om terug te lezen</p>
                   </div>
                   <button onClick={onClose} className="ml-auto grid size-8 cursor-pointer place-items-center rounded-lg text-ink-faint transition-[background-color,transform] duration-150 hover:bg-surface active:scale-90" title="Sluiten (Esc of naar rechts slepen)">
                     <X className="size-4" strokeWidth={2} />
@@ -98,7 +98,7 @@ export default function MeetingsPanel({ open, onClose }: { open: boolean; onClos
                 )}
                 {groups.map((g) => (
                   <div key={g.key}>
-                    <p className="px-3 pt-5 pb-1.5 text-[12px] font-semibold text-ink-faint">{g.title}</p>
+                    <p className="px-3 pt-5 pb-1.5 text-[0.75rem] font-semibold text-ink-faint">{g.title}</p>
                     <ul>
                       {g.items.map((m) => {
                         const c = countFor(m)
@@ -110,16 +110,16 @@ export default function MeetingsPanel({ open, onClose }: { open: boolean; onClos
                               className="flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-3 py-2.5 text-left transition-colors duration-100 hover:bg-rose-wash active:bg-rose-soft/60"
                             >
                               <span className="grid w-11 shrink-0 place-items-center rounded-lg bg-ground py-1.5 leading-none">
-                                <span className="text-[17px] font-bold tabular-nums">{new Date(m.date + 'T00:00:00').getDate()}</span>
-                                <span className="mt-0.5 text-[10px] font-semibold text-ink-faint">{formatShort(m.date).split(' ')[1]}</span>
+                                <span className="text-[1.0625rem] font-bold tabular-nums">{new Date(m.date + 'T00:00:00').getDate()}</span>
+                                <span className="mt-0.5 text-[0.625rem] font-semibold text-ink-faint">{formatShort(m.date).split(' ')[1]}</span>
                               </span>
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate text-[14px] font-semibold text-ink">{m.title}</span>
-                                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] text-ink-faint">
+                                <span className="block truncate text-[0.875rem] font-semibold text-ink">{m.title}</span>
+                                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[0.75rem] text-ink-faint">
                                   <span>{formatTime(m.startedAt)}{m.endedAt ? `–${formatTime(m.endedAt)}` : ''}{dur ? ` · ${dur} min` : ''}</span>
                                   <span>· {c.besproken}/{c.totaal} besproken</span>
                                 </span>
-                                <span className="mt-1 flex items-center gap-3 text-[12px] font-semibold">
+                                <span className="mt-1 flex items-center gap-3 text-[0.75rem] font-semibold">
                                   <span className="inline-flex items-center gap-1 text-rose-deep"><ListTodo className="size-3" strokeWidth={2.4} />{c.acties}</span>
                                   <span className="inline-flex items-center gap-1 text-plum"><Gavel className="size-3" strokeWidth={2.4} />{c.besluiten}</span>
                                 </span>

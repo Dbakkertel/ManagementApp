@@ -124,7 +124,7 @@ export default function Tafel() {
           layout
           animate={wide ? { gridTemplateColumns: columns } : { gridTemplateColumns: '1fr' }}
           transition={SPRING_SOFT}
-          className="mx-auto grid w-full max-w-[1500px] min-h-0 flex-1 gap-5 px-6 pt-4 pb-5 max-md:gap-3 max-md:px-4"
+          className="mx-auto grid w-full max-w-[93.75rem] min-h-0 flex-1 gap-5 px-6 pt-4 pb-5 max-md:gap-3 max-md:px-4"
         >
           {(wide || tab === 'agenda') && (
             <motion.div key="agenda" className="flex min-h-0 flex-col" initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.5, ease: EASE }}>

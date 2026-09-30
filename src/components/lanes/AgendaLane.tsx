@@ -140,16 +140,16 @@ function CategoryBlock({ id, name, color, items, adding, open, focused, onFocus,
           )}
         </AnimatePresence>
         {items.length === 0 ? (
-          <p className="px-4 pb-1 text-[13px] text-ink-faint">Geen punten</p>
+          <p className="px-4 pb-1 text-[0.8125rem] text-ink-faint">Geen punten</p>
         ) : (
           <ul>
             <AnimatePresence initial={false}>
               {items.map((p) => (
                 <motion.li key={p.id} layout initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2, ease: EASE }}>
                   <button onClick={() => onOpen(p.id)} className="group flex w-full cursor-pointer items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-100 hover:bg-rose-wash active:bg-rose-soft/60">
-                    <span className="mt-[7px] size-1.5 shrink-0 rounded-full" style={{ background: color }} />
+                    <span className="mt-[0.4375rem] size-1.5 shrink-0 rounded-full" style={{ background: color }} />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[14px] leading-snug font-semibold text-ink group-hover:text-rose-deep">{p.title}</span>
+                      <span className="block text-[0.875rem] leading-snug font-semibold text-ink group-hover:text-rose-deep">{p.title}</span>
                       <span className="mt-0.5 block text-xs text-ink-faint">{p.ingebrachtDoor ? `${p.ingebrachtDoor} · ` : ''}sinds {formatShort(p.createdAt)}</span>
                     </span>
                   </button>
@@ -165,10 +165,10 @@ function CategoryBlock({ id, name, color, items, adding, open, focused, onFocus,
 
 function FixedRow({ name, last }: { name: string; last?: boolean }) {
   return (
-    <div className={`mx-1.5 flex items-center gap-2 rounded-xl bg-ground px-2.5 py-2 text-[13px] font-semibold text-ink-soft ${last ? 'mt-4 mb-1' : 'mt-1'}`}>
+    <div className={`mx-1.5 flex items-center gap-2 rounded-xl bg-ground px-2.5 py-2 text-[0.8125rem] font-semibold text-ink-soft ${last ? 'mt-4 mb-1' : 'mt-1'}`}>
       <Pin className="size-3.5 text-ink-faint" strokeWidth={2} />
       {name}
-      <span className="ml-auto text-[11px] font-medium text-ink-faint">vast</span>
+      <span className="ml-auto text-[0.6875rem] font-medium text-ink-faint">vast</span>
     </div>
   )
 }
@@ -250,12 +250,12 @@ function LiveAgenda({ meeting: m, onEnd }: { meeting: Meeting; onEnd: () => void
       accent="rose"
       subtitle={isReview ? 'Afronden' : `Stap ${idx + 1} van ${steps.length} · ${currentSection?.title ?? ''}`}
       tone="live"
-      count={<span className="rounded-md bg-rose-soft px-1.5 py-px text-[11px] font-bold text-rose-deep">{done}/{allItems.length} punten</span>}
+      count={<span className="rounded-md bg-rose-soft px-1.5 py-px text-[0.6875rem] font-bold text-rose-deep">{done}/{allItems.length} punten</span>}
     >
       <div className="px-3 pt-3 pb-4">
         <div className="mb-2.5 flex items-baseline justify-between gap-2 px-1">
-          <p className="text-[12px] font-semibold text-ink-faint">Het pad door dit overleg</p>
-          <p className="text-[11px] font-semibold text-ink-faint">{done} van {allItems.length} besproken</p>
+          <p className="text-[0.75rem] font-semibold text-ink-faint">Het pad door dit overleg</p>
+          <p className="text-[0.6875rem] font-semibold text-ink-faint">{done} van {allItems.length} besproken</p>
         </div>
 
         <ol ref={listRef} className="space-y-1.5">
@@ -264,7 +264,7 @@ function LiveAgenda({ meeting: m, onEnd }: { meeting: Meeting; onEnd: () => void
               return (
                 <li key={`c-${r.key}`} className="flex items-center gap-2 px-1.5 pt-3 pb-0.5 first:pt-0">
                   <span className="size-2 shrink-0 rounded-full" style={{ background: r.color }} />
-                  <span className="truncate text-[12px] font-semibold" style={{ color: r.color }}>{r.name}</span>
+                  <span className="truncate text-[0.75rem] font-semibold" style={{ color: r.color }}>{r.name}</span>
                 </li>
               )
             }
@@ -276,11 +276,11 @@ function LiveAgenda({ meeting: m, onEnd }: { meeting: Meeting; onEnd: () => void
                 collapsed={
                   <>
                     <Marker done={r.done} />
-                    <span className={`min-w-0 flex-1 truncate text-[13px] font-semibold ${r.done ? 'text-ink-faint' : 'text-ink'}`}>
+                    <span className={`min-w-0 flex-1 truncate text-[0.8125rem] font-semibold ${r.done ? 'text-ink-faint' : 'text-ink'}`}>
                       {r.fixed && <Pin className="mr-1.5 inline size-3 align-[-1px] text-ink-faint" strokeWidth={2} />}
                       {r.label}
                     </span>
-                    {r.blijft && <span className="shrink-0 text-[11px] font-semibold text-ink-faint">blijft</span>}
+                    {r.blijft && <span className="shrink-0 text-[0.6875rem] font-semibold text-ink-faint">blijft</span>}
                   </>
                 }
               >
@@ -293,8 +293,8 @@ function LiveAgenda({ meeting: m, onEnd }: { meeting: Meeting; onEnd: () => void
           <PathBlock active={isReview} done={false} color="#7a1b4c" onSelect={() => go(steps.length)}
             collapsed={
               <>
-                <span className="grid size-[18px] shrink-0 place-items-center rounded-full border-2 border-line-strong text-transparent"><Flag className="size-2.5" strokeWidth={3} /></span>
-                <span className="text-[13px] font-semibold text-ink-soft">Afronden</span>
+                <span className="grid size-[1.125rem] shrink-0 place-items-center rounded-full border-2 border-line-strong text-transparent"><Flag className="size-2.5" strokeWidth={3} /></span>
+                <span className="text-[0.8125rem] font-semibold text-ink-soft">Afronden</span>
               </>
             }
           >
@@ -318,7 +318,7 @@ function LiveAgenda({ meeting: m, onEnd }: { meeting: Meeting; onEnd: () => void
                 }}
               />
             ) : (
-              <button key="btn" onClick={() => setAddingTo('nieuw')} className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-[12px] font-semibold text-ink-faint transition-colors hover:bg-ground hover:text-ink">
+              <button key="btn" onClick={() => setAddingTo('nieuw')} className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-[0.75rem] font-semibold text-ink-faint transition-colors hover:bg-ground hover:text-ink">
                 <Plus className="size-3.5" strokeWidth={2.4} />
                 Punt toevoegen
               </button>
@@ -332,7 +332,7 @@ function LiveAgenda({ meeting: m, onEnd }: { meeting: Meeting; onEnd: () => void
 
 function Marker({ done }: { done: boolean }) {
   return (
-    <span className={`grid size-[18px] shrink-0 place-items-center rounded-full ${done ? 'bg-rose text-white' : 'border-2 border-line-strong'}`}>
+    <span className={`grid size-[1.125rem] shrink-0 place-items-center rounded-full ${done ? 'bg-rose text-white' : 'border-2 border-line-strong'}`}>
       {done && <Check className="size-2.5" strokeWidth={3.5} />}
     </span>
   )
@@ -395,13 +395,13 @@ function StepCard({ meeting: m, section, item, stepNo, stepTotal, onPrev, onNext
 
   return (
     <div>
-      <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+      <p className="flex flex-wrap items-center gap-2 text-[0.6875rem] font-semibold">
         <span className="rounded-md bg-rose-soft px-1.5 py-px text-rose-deep">Stap {stepNo}/{stepTotal}</span>
         {item ? <span style={{ color: sectionColor }}>{section.title}</span> : <span className="text-ink-faint">Vast onderdeel</span>}
       </p>
-      <h3 className="mt-1.5 text-[20px] leading-[1.2] font-bold tracking-[-0.02em] text-balance">{item ? item.title : section.title}</h3>
+      <h3 className="mt-1.5 text-[1.25rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance">{item ? item.title : section.title}</h3>
       {punt && (punt.toelichting || punt.ingebrachtDoor) && (
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
+        <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">
           {punt.toelichting}
           {punt.ingebrachtDoor && <span className="text-ink-faint"> {punt.toelichting ? '· ' : ''}Ingebracht door {punt.ingebrachtDoor}</span>}
         </p>
@@ -411,8 +411,8 @@ function StepCard({ meeting: m, section, item, stepNo, stepTotal, onPrev, onNext
       {item && <PreviousNotes agendapuntId={item.agendapuntId} currentMeetingId={m.id} />}
 
       <div className="mt-4 rounded-xl bg-ground p-3.5 transition-shadow focus-within:ring-[3px] focus-within:ring-rose/15">
-        <label htmlFor="stap-notities" className="mb-1 block text-[12px] font-semibold text-ink-faint">Besproken</label>
-        <textarea id="stap-notities" value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={persist} placeholder={isOpening ? 'Mededelingen en opening…' : isRondvraag ? 'Wat kwam er in de rondvraag naar voren?' : 'Typ mee — dit wordt de notuletekst van dit punt…'} className="min-h-24 w-full resize-none bg-transparent text-[15px] leading-relaxed text-ink placeholder:text-ink-faint focus:outline-none" />
+        <label htmlFor="stap-notities" className="mb-1 block text-[0.75rem] font-semibold text-ink-faint">Besproken</label>
+        <textarea id="stap-notities" value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={persist} placeholder={isOpening ? 'Mededelingen en opening…' : isRondvraag ? 'Wat kwam er in de rondvraag naar voren?' : 'Typ mee — dit wordt de notuletekst van dit punt…'} className="min-h-24 w-full resize-none bg-transparent text-[0.9375rem] leading-relaxed text-ink placeholder:text-ink-faint focus:outline-none" />
       </div>
 
       {!isOpening && !isRondvraag && <CategoryActions categoryId={section.categoryId} meetingId={m.id} />}
@@ -438,7 +438,7 @@ function StepCard({ meeting: m, section, item, stepNo, stepTotal, onPrev, onNext
               <Gavel className="size-4 transition-transform group-hover:-translate-y-px" strokeWidth={2.2} />Besluit
             </button>
           </div>
-          <p className="mt-1.5 text-center text-[11px] text-ink-faint">Leg vast wat uit dit punt volgt — het verschijnt meteen rechts in de lijst.</p>
+          <p className="mt-1.5 text-center text-[0.6875rem] text-ink-faint">Leg vast wat uit dit punt volgt — het verschijnt meteen rechts in de lijst.</p>
         </div>
       )}
 
@@ -479,7 +479,7 @@ function OpeningSummary({ meeting: m }: { meeting: Meeting }) {
   const nieuw = db.agendapunten.filter((p) => p.createdAt > since && p.status === 'open').length
   const open = db.acties.filter((a) => a.status !== 'afgerond').length
   return (
-    <div className="mt-4 flex items-start gap-3 rounded-xl border border-line/80 bg-surface px-3.5 py-3 text-[13px] leading-relaxed text-ink-soft">
+    <div className="mt-4 flex items-start gap-3 rounded-xl border border-line/80 bg-surface px-3.5 py-3 text-[0.8125rem] leading-relaxed text-ink-soft">
       <Sparkles className="mt-0.5 size-4 shrink-0 text-rose" strokeWidth={2} />
       <p>
         <span className="font-bold text-ink">Sinds {prev ? `het overleg van ${formatShort(prev.date)}` : 'de start'}:</span>{' '}
@@ -499,7 +499,7 @@ function PreviousNotes({ agendapuntId, currentMeetingId }: { agendapuntId: strin
   const last = prev[0]
   return (
     <div className="mt-3 rounded-xl border border-line/80 bg-surface">
-      <button onClick={() => setOpen((v) => !v)} className="flex w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-[12px] font-semibold text-ink-soft hover:text-ink">
+      <button onClick={() => setOpen((v) => !v)} className="flex w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-[0.75rem] font-semibold text-ink-soft hover:text-ink">
         <History className="size-3.5 text-ink-faint" strokeWidth={2} />
         Vorige keer besproken · {formatShort(last.date)}
         <ChevronDown className={`ml-auto size-3.5 text-ink-faint transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
@@ -509,13 +509,13 @@ function PreviousNotes({ agendapuntId, currentMeetingId }: { agendapuntId: strin
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22, ease: EASE }} className="overflow-hidden">
             <div className="space-y-2 px-3.5 pb-3">
               {prev.slice(0, 3).map((p, i) => (
-                <p key={i} className="text-[13px] leading-relaxed text-ink-soft"><span className="font-semibold text-ink-faint">{formatShort(p.date)} · </span>{p.notes}</p>
+                <p key={i} className="text-[0.8125rem] leading-relaxed text-ink-soft"><span className="font-semibold text-ink-faint">{formatShort(p.date)} · </span>{p.notes}</p>
               ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-      {!open && <p className="line-clamp-1 px-3.5 pb-2 text-[13px] text-ink-faint">{last.notes}</p>}
+      {!open && <p className="line-clamp-1 px-3.5 pb-2 text-[0.8125rem] text-ink-faint">{last.notes}</p>}
     </div>
   )
 }
@@ -528,7 +528,7 @@ function CategoryActions({ categoryId, meetingId }: { categoryId: string; meetin
   if (items.length === 0) return null
   return (
     <div className="mt-3 rounded-xl border border-line/80 bg-surface">
-      <p className="flex items-center gap-2 px-3.5 pt-2.5 pb-1 text-[12px] font-semibold text-ink-faint">
+      <p className="flex items-center gap-2 px-3.5 pt-2.5 pb-1 text-[0.75rem] font-semibold text-ink-faint">
         <ListTodo className="size-3.5" strokeWidth={2} />Lopende acties in deze categorie · {items.length}
       </p>
       <ul className="pb-1">
@@ -538,8 +538,8 @@ function CategoryActions({ categoryId, meetingId }: { categoryId: string; meetin
             <li key={a.id} className="flex items-start gap-2.5 px-3.5 py-1.5">
               <span className="mt-0.5"><StatusDot status={a.status} size="size-5" onCycle={(s) => setActieStatus(a.id, s, meetingId)} /></span>
               <button onClick={() => openDetail({ kind: 'actie', id: a.id })} className="min-w-0 flex-1 cursor-pointer text-left">
-                <span className="block truncate text-[13px] font-semibold text-ink hover:text-rose-deep">{a.title}</span>
-                <span className="flex gap-2 text-[11px] text-ink-faint">
+                <span className="block truncate text-[0.8125rem] font-semibold text-ink hover:text-rose-deep">{a.title}</span>
+                <span className="flex gap-2 text-[0.6875rem] text-ink-faint">
                   {a.door && <span className="font-semibold text-ink-soft">{a.door}</span>}
                   {dl && <span className={`inline-flex items-center gap-1 ${dl.late ? 'font-bold text-danger' : ''}`}><CalendarClock className="size-3" strokeWidth={2} />{dl.text}</span>}
                 </span>
@@ -548,7 +548,7 @@ function CategoryActions({ categoryId, meetingId }: { categoryId: string; meetin
           )
         })}
       </ul>
-      <p className="px-3.5 pb-2 text-[11px] text-ink-faint">Klik op de dot om de status bij te werken.</p>
+      <p className="px-3.5 pb-2 text-[0.6875rem] text-ink-faint">Klik op de dot om de status bij te werken.</p>
     </div>
   )
 }
@@ -570,7 +570,7 @@ function NextTimeForm() {
           </button>
         )}
       </AnimatePresence>
-      {added.length > 0 && <p className="mt-1.5 text-[11px] text-ink-faint">Op de agenda voor volgende keer: {added.join(', ')}</p>}
+      {added.length > 0 && <p className="mt-1.5 text-[0.6875rem] text-ink-faint">Op de agenda voor volgende keer: {added.join(', ')}</p>}
     </div>
   )
 }
@@ -585,9 +585,9 @@ function ReviewCard({ meeting: m, onBack, onEnd }: { meeting: Meeting; onBack: (
   const open = items.filter((i) => i.status !== 'besproken' && !i.notes.trim())
   return (
     <div>
-      <p className="text-[12px] font-semibold text-plum">Afronden</p>
-      <h3 className="mt-2 text-[22px] leading-[1.2] font-bold tracking-[-0.02em]">Klaar om af te ronden?</h3>
-      <p className="mt-3 rounded-xl bg-ground p-4 text-[15px] leading-relaxed">
+      <p className="text-[0.75rem] font-semibold text-plum">Afronden</p>
+      <h3 className="mt-2 text-[1.375rem] leading-[1.2] font-bold tracking-[-0.02em]">Klaar om af te ronden?</h3>
+      <p className="mt-3 rounded-xl bg-ground p-4 text-[0.9375rem] leading-relaxed">
         Jullie bespraken <strong>{besproken.length} van de {items.length} punten</strong>{af > 0 && <>, waarvan <strong>{af}</strong> van de agenda {af === 1 ? 'gaat' : 'gaan'}</>}. Er {acties === 1 ? 'rolde' : 'rolden'} <strong>{acties} {acties === 1 ? 'actie' : 'acties'}</strong> en <strong>{besluiten} {besluiten === 1 ? 'besluit' : 'besluiten'}</strong> uit dit overleg. De notule staat direct klaar en blijft aanpasbaar.
       </p>
       {open.length > 0 && (

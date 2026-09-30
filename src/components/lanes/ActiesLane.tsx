@@ -130,7 +130,7 @@ export default function ActiesLane() {
             color={grouping === 'categorie' ? categoryColor(g.key) : undefined}
             focused={focusCategoryId === g.key}
             onFocus={grouping === 'categorie' ? () => setFocusCategory(focusCategoryId === g.key ? undefined : g.key) : undefined}
-            badge={lateHere > 0 && g.key !== 'laat' ? <span className="ml-1 rounded-md bg-danger-soft px-1.5 py-px text-[10px] font-bold text-danger">{lateHere} te laat</span> : undefined}
+            badge={lateHere > 0 && g.key !== 'laat' ? <span className="ml-1 rounded-md bg-danger-soft px-1.5 py-px text-[0.625rem] font-bold text-danger">{lateHere} te laat</span> : undefined}
           >
             <ActieList items={g.items} onStatus={statusFn} showCategory={grouping !== 'categorie'} />
           </CollapsibleGroup>
@@ -139,9 +139,9 @@ export default function ActiesLane() {
 
       {done.length > 0 && (
         <div className="mt-3 border-t border-line/70">
-          <button onClick={() => setShowDone((v) => !v)} className="flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-[12px] font-semibold text-ink-faint transition-colors hover:text-ink-soft">
+          <button onClick={() => setShowDone((v) => !v)} className="flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-[0.75rem] font-semibold text-ink-faint transition-colors hover:text-ink-soft">
             Afgerond · {done.length}
-            <span className="text-[11px] font-medium">{showDone ? 'verbergen' : 'tonen'}</span>
+            <span className="text-[0.6875rem] font-medium">{showDone ? 'verbergen' : 'tonen'}</span>
           </button>
           <AnimatePresence initial={false}>
             {showDone && (
@@ -178,7 +178,7 @@ function ActieList({ items, onStatus, showCategory, inBox }: { items: Actie[]; o
               >
                 <span className="mt-0.5"><StatusDot status={a.status} onCycle={(s) => onStatus(a.id, s)} /></span>
                 <span className="min-w-0 flex-1 cursor-pointer">
-                  <span className={`block text-[14px] leading-snug font-semibold ${a.status === 'afgerond' ? 'text-ink-faint line-through decoration-line-strong' : 'text-ink'}`}>{a.title}</span>
+                  <span className={`block text-[0.875rem] leading-snug font-semibold ${a.status === 'afgerond' ? 'text-ink-faint line-through decoration-line-strong' : 'text-ink'}`}>{a.title}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-faint">
                     {a.door && <span className="font-semibold text-ink-soft">{a.door}</span>}
                     {dl && (

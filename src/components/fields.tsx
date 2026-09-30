@@ -10,8 +10,15 @@ import { capitalize, formatLong, formatShort, todayISO } from '../lib/format'
 
 type Align = 'start' | 'end'
 
-export function Popover({ anchor, open, onClose, align = 'start', width, children }: { anchor: HTMLElement | null; open: boolean; onClose: () => void; align?: Align; width: number; children: ReactNode }) {
+/** Huidige schaal van de pagina (1 = 16px basis, 1.25 op ultrawide). */
+export function rootScale(): number {
+  if (typeof window === 'undefined') return 1
+  return (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16
+}
+
+export function Popover({ anchor, open, onClose, align = 'start', width: designWidth, children }: { anchor: HTMLElement | null; open: boolean; onClose: () => void; align?: Align; width: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
+  const width = Math.round(designWidth * rootScale())
   const [pos, setPos] = useState<{ top: number; left: number; up: boolean } | null>(null)
 
   useLayoutEffect(() => {
@@ -175,7 +182,7 @@ export function DateField({
           </AnimatePresence>
           <button onClick={() => shift(1)} className="grid size-7 cursor-pointer place-items-center rounded-md text-ink-soft transition-colors hover:bg-ground active:scale-90" title="Volgende maand"><ChevronRight className="size-4" strokeWidth={2} /></button>
         </div>
-        <div className="grid grid-cols-7 px-1 text-center text-[10px] font-bold tracking-[0.08em] text-ink-faint uppercase">
+        <div className="grid grid-cols-7 px-1 text-center text-[0.625rem] font-bold tracking-[0.08em] text-ink-faint uppercase">
           {WEEKDAYS.map((w) => <span key={w} className="py-1">{w}</span>)}
         </div>
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
@@ -187,7 +194,7 @@ export function DateField({
                 <button
                   key={c.iso}
                   onClick={() => pick(c.iso)}
-                  className={`relative mx-auto grid size-8 cursor-pointer place-items-center rounded-lg text-[13px] transition-[background-color,color,transform] duration-100 active:scale-90 ${
+                  className={`relative mx-auto grid size-8 cursor-pointer place-items-center rounded-lg text-[0.8125rem] transition-[background-color,color,transform] duration-100 active:scale-90 ${
                     sel ? 'font-bold text-white' : c.inMonth ? 'text-ink hover:bg-rose-wash' : 'text-ink-faint/60 hover:bg-ground'
                   } ${isToday && !sel ? 'font-bold text-rose-deep' : ''}`}
                 >
@@ -202,10 +209,10 @@ export function DateField({
         {(quickPicks || (clearable && value)) && (
           <div className="mt-2 flex flex-wrap gap-1 border-t border-line/70 px-1 pt-2">
             {quickPicks && picks.map((p) => (
-              <button key={p.label} onClick={() => pick(p.iso)} className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${p.iso === value ? 'bg-rose-soft text-rose-deep' : 'bg-ground text-ink-soft hover:bg-rose-wash hover:text-rose-deep'}`}>{p.label}</button>
+              <button key={p.label} onClick={() => pick(p.iso)} className={`cursor-pointer rounded-md px-2 py-1 text-[0.6875rem] font-semibold transition-colors ${p.iso === value ? 'bg-rose-soft text-rose-deep' : 'bg-ground text-ink-soft hover:bg-rose-wash hover:text-rose-deep'}`}>{p.label}</button>
             ))}
             {clearable && value && (
-              <button onClick={() => pick(undefined)} className="ml-auto inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-ink-faint transition-colors hover:bg-ground hover:text-danger"><X className="size-3" strokeWidth={2.4} />Wissen</button>
+              <button onClick={() => pick(undefined)} className="ml-auto inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[0.6875rem] font-semibold text-ink-faint transition-colors hover:bg-ground hover:text-danger"><X className="size-3" strokeWidth={2.4} />Wissen</button>
             )}
           </div>
         )}
@@ -251,7 +258,7 @@ export function SelectField<T extends string>({
         <span className="truncate">{current?.label ?? placeholder}</span>
         <ChevronsUpDown className={`size-3.5 shrink-0 text-ink-faint ${variant === 'field' ? 'ml-auto' : ''}`} strokeWidth={2} />
       </button>
-      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} align={align} width={Math.max(220, Math.min(480, (anchor?.offsetWidth ?? 220)))}>
+      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} align={align} width={Math.max(220, Math.min(480, (anchor?.offsetWidth ?? 220) / rootScale()))}>
         <ul role="listbox" className="max-h-72 overflow-y-auto">
           {options.map((o, i) => {
             const sel = o.id === value

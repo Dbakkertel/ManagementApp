@@ -130,7 +130,7 @@ export default function Notule() {
                 {s.title}
               </h2>
               {fixed && (
-                <Editable value={s.notes} multiline placeholder="Nog niets genoteerd — klik om toe te voegen…" onSave={(t) => updateSection(m.id, s.id, { notes: t })} className="mt-3 text-[16px] leading-relaxed" />
+                <Editable value={s.notes} multiline placeholder="Nog niets genoteerd — klik om toe te voegen…" onSave={(t) => updateSection(m.id, s.id, { notes: t })} className="mt-3 text-[1rem] leading-relaxed" />
               )}
               {items.map(({ it, a, b }) => (
                 <ItemBlock key={it.id} m={m} section={s} item={it} a={a} b={b}
@@ -189,24 +189,24 @@ function ItemBlock({ section, item: it, a, b, onNotes, onOutcome, m }: { m: Meet
   const cur = choices.find((c) => c.id === current)!
   return (
     <div className="mt-5">
-      <h3 className="flex flex-wrap items-center gap-2 text-[16px] font-bold">
+      <h3 className="flex flex-wrap items-center gap-2 text-[1rem] font-bold">
         {it.title}
         <span className="relative">
-          <button onClick={() => setPick((v) => !v)} className={`cursor-pointer rounded-md px-1.5 py-px text-[11px] font-semibold transition-transform hover:scale-105 ${cur.cls}`} title="Uitkomst aanpassen">
+          <button onClick={() => setPick((v) => !v)} className={`cursor-pointer rounded-md px-1.5 py-px text-[0.6875rem] font-semibold transition-transform hover:scale-105 ${cur.cls}`} title="Uitkomst aanpassen">
             {cur.label}
           </button>
           <AnimatePresence>
             {pick && (
               <motion.span initial={{ opacity: 0, y: -4, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, scale: 0.98 }} transition={{ duration: 0.14, ease: EASE }} className="no-print absolute top-full left-0 z-10 mt-1 flex flex-col gap-1 rounded-xl border border-line bg-surface p-1.5 shadow-float">
                 {choices.filter((c) => c.id !== current).map((c) => (
-                  <button key={c.id} onClick={() => { onOutcome(c.id); setPick(false) }} className={`cursor-pointer rounded-md px-2 py-1 text-left text-[11px] font-semibold whitespace-nowrap ${c.cls}`}>{c.label}</button>
+                  <button key={c.id} onClick={() => { onOutcome(c.id); setPick(false) }} className={`cursor-pointer rounded-md px-2 py-1 text-left text-[0.6875rem] font-semibold whitespace-nowrap ${c.cls}`}>{c.label}</button>
                 ))}
               </motion.span>
             )}
           </AnimatePresence>
         </span>
       </h3>
-      <Editable value={it.notes} multiline placeholder="Geen aantekeningen — klik om toe te voegen…" onSave={onNotes} className="mt-1.5 text-[16px] leading-relaxed" />
+      <Editable value={it.notes} multiline placeholder="Geen aantekeningen — klik om toe te voegen…" onSave={onNotes} className="mt-1.5 text-[1rem] leading-relaxed" />
       <Rolled a={a} b={b} m={m} />
       <AddRolled meetingId={m.id} categoryId={section.categoryId} agendapuntId={it.agendapuntId} compact />
     </div>
@@ -224,7 +224,7 @@ function Rolled({ a, b, m }: { a: Actie[]; b: Besluit[]; m: Meeting }) {
         <div key={x.id} className="group relative flex gap-3 rounded-xl bg-plum-soft/60 px-4 py-3">
           <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-plum text-blush"><Gavel className="size-3" strokeWidth={2.6} /></span>
           <div className="min-w-0 flex-1">
-            <p className="text-[11.5px] font-semibold text-plum">Besluit</p>
+            <p className="text-[0.7188rem] font-semibold text-plum">Besluit</p>
             <Editable value={x.title} onSave={(t) => updateBesluit(x.id, { title: t })} className="font-semibold" />
             <Editable value={x.toelichting ?? ''} multiline placeholder="Onderbouwing toevoegen…" onSave={(t) => updateBesluit(x.id, { toelichting: t || undefined })} className="mt-0.5 text-sm text-ink-soft" />
           </div>
@@ -235,7 +235,7 @@ function Rolled({ a, b, m }: { a: Actie[]; b: Besluit[]; m: Meeting }) {
         <div key={x.id} className="group relative flex gap-3 rounded-xl bg-rose-wash px-4 py-3">
           <span className="mt-0.5"><StatusDot status={x.status} onCycle={(s) => setActieStatus(x.id, s)} /></span>
           <div className="min-w-0 flex-1">
-            <p className="text-[11.5px] font-semibold text-rose-deep">Actie · {STATUS_META[x.status].label}</p>
+            <p className="text-[0.7188rem] font-semibold text-rose-deep">Actie · {STATUS_META[x.status].label}</p>
             <Editable value={x.title} onSave={(t) => updateActie(x.id, { title: t })} className="font-semibold" />
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-faint">
               <span className="inline-flex items-center gap-1">Door
@@ -263,7 +263,7 @@ function OpmList({ a, m }: { a: Actie; m: Meeting }) {
     <ul className="mt-2 space-y-1 border-l-2 border-rose/30 pl-3">
       {list.map((o) => (
         <li key={o.id} className="group/opm relative pr-6">
-          <Editable value={o.text} multiline onSave={(t) => { if (t) updateOpmerking(a.id, o.id, { text: t }) }} className="text-[14px] leading-snug text-ink-soft" />
+          <Editable value={o.text} multiline onSave={(t) => { if (t) updateOpmerking(a.id, o.id, { text: t }) }} className="text-[0.875rem] leading-snug text-ink-soft" />
           <span className="no-print absolute top-0 right-0 opacity-0 transition-opacity group-hover/opm:opacity-100 focus-within:opacity-100"><ConfirmDelete compact onConfirm={() => deleteOpmerking(a.id, o.id)} /></span>
         </li>
       ))}
@@ -278,7 +278,7 @@ function Updated({ list, m }: { list: ActieUpdate[]; m: Meeting }) {
   if (list.length === 0) return null
   return (
     <div className="mt-3 rounded-xl bg-ground px-4 py-3">
-      <p className="flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-faint"><MessageSquare className="size-3" strokeWidth={2.4} />Lopende acties · bijgewerkt in dit overleg</p>
+      <p className="flex items-center gap-1.5 text-[0.7188rem] font-semibold text-ink-faint"><MessageSquare className="size-3" strokeWidth={2.4} />Lopende acties · bijgewerkt in dit overleg</p>
       <ul className="mt-2.5 space-y-3">
         {list.map(({ a }) => (
           <li key={a.id} className="flex gap-3">
@@ -317,8 +317,8 @@ function AddRolled({ meetingId, categoryId, agendapuntId, compact }: { meetingId
       </AnimatePresence>
       {mode === null && (
         <div className="flex gap-1 opacity-60 transition-opacity hover:opacity-100">
-          <button onClick={() => setMode('actie')} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-rose-deep hover:bg-rose-wash"><Plus className="size-3" strokeWidth={2.6} />Actie</button>
-          <button onClick={() => setMode('besluit')} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-plum hover:bg-plum-soft"><Plus className="size-3" strokeWidth={2.6} />Besluit</button>
+          <button onClick={() => setMode('actie')} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[0.6875rem] font-semibold text-rose-deep hover:bg-rose-wash"><Plus className="size-3" strokeWidth={2.6} />Actie</button>
+          <button onClick={() => setMode('besluit')} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[0.6875rem] font-semibold text-plum hover:bg-plum-soft"><Plus className="size-3" strokeWidth={2.6} />Besluit</button>
         </div>
       )}
     </div>

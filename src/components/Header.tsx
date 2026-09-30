@@ -31,13 +31,13 @@ export default function Header({
 
   return (
     <header className="no-print sticky top-0 z-20 bg-ground/80 shadow-[0_1px_0_rgba(58,18,41,0.06),0_8px_24px_-16px_rgba(58,18,41,0.12)] backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-6 px-6 max-md:gap-3 max-md:px-4">
+      <div className="mx-auto flex h-16 max-w-[93.75rem] items-center gap-6 px-6 max-md:gap-3 max-md:px-4">
         {/* Merk */}
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
           <span className="grid size-8 place-items-center rounded-lg bg-rose text-base font-extrabold text-white shadow-lift">V</span>
           <span className="max-md:hidden">
             <span className="block text-sm leading-tight font-bold">MT Velserduin</span>
-            <span className="block text-[11px] leading-tight text-ink-faint">Actie- & besluitenlijst</span>
+            <span className="block text-[0.6875rem] leading-tight text-ink-faint">Actie- & besluitenlijst</span>
           </span>
         </Link>
 
@@ -58,7 +58,7 @@ export default function Header({
                 <button onClick={onMeetings} className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-ink-soft transition-colors duration-150 hover:border-rose/40 hover:text-rose-deep" title="Eerdere overleggen en notulen">
                   <History className="size-3.5" strokeWidth={2.2} />
                   Overleggen
-                  <span className="rounded-md bg-ground px-1.5 py-px text-[11px] font-bold text-ink-faint tabular-nums">{pastCount}</span>
+                  <span className="rounded-md bg-ground px-1.5 py-px text-[0.6875rem] font-bold text-ink-faint tabular-nums">{pastCount}</span>
                 </button>
                 <span className="mx-1 h-px w-6 shrink-0 bg-line-strong" />
                 <span className="shrink-0 rounded-lg bg-rose-wash text-rose-deep [&_button]:text-rose-deep [&_button:hover]:bg-rose-soft [&_button]:rounded-lg [&_button]:px-2.5 [&_button]:py-1">
@@ -75,11 +75,11 @@ export default function Header({
               <div className="ml-auto flex shrink-0 items-center gap-2">
                 <CloudStatus />
                 <button onClick={onHelp} className={`${btnGhost} size-9 px-0`} title="Zo werkt de vergadertafel">
-                  <CircleHelp className="size-[18px]" strokeWidth={2} />
+                  <CircleHelp className="size-[1.125rem]" strokeWidth={2} />
                 </button>
                 <button onClick={openCommandPalette} className={`${btnGhost} gap-2`} title="Zoeken">
                   <Search className="size-4" strokeWidth={2.2} />
-                  <kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[10px] font-bold text-ink-faint max-md:hidden">
+                  <kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[0.625rem] font-bold text-ink-faint max-md:hidden">
                     {isMac ? '⌘K' : 'Ctrl K'}
                   </kbd>
                 </button>
@@ -146,7 +146,7 @@ function LiveBar({ meeting: m, onPresent, onEnd }: { meeting: Meeting; onPresent
         <Popover anchor={stopAnchor} open={stopOpen} onClose={() => setStopOpen(false)} align="end" width={300}>
           <div className="p-2.5">
             <p className="text-sm font-bold">Vergadering afbreken?</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
+            <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-soft">
               Er komt geen notule en de agenda blijft zoals hij was.
               {captured > 0 ? ` De ${captured} ${captured === 1 ? 'actie of besluit die je al vastlegde blijft' : 'acties en besluiten die je al vastlegde blijven'} gewoon op de lijst staan.` : ' Handig als je per ongeluk op Start klikte.'}
             </p>
@@ -179,7 +179,7 @@ function CloudStatus() {
   const title = cloud.error ? `Niet opgeslagen: ${cloud.error}` : cloud.saving ? 'Opslaan…' : 'Alles opgeslagen in de gedeelde database'
   return (
     <span className={`grid size-9 place-items-center ${cloud.error ? 'text-danger' : 'text-ink-faint'}`} title={title}>
-      <Icon className="size-[18px]" strokeWidth={2} />
+      <Icon className="size-[1.125rem]" strokeWidth={2} />
     </span>
   )
 }

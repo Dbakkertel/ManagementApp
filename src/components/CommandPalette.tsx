@@ -66,7 +66,7 @@ export default function CommandPalette() {
             <div className="overflow-hidden rounded-2xl bg-surface shadow-float">
               <div className="flex items-center gap-3 border-b border-line px-4">
                 <Search className="size-4 shrink-0 text-ink-faint" strokeWidth={2.2} />
-                <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onInputKey} placeholder="Zoek agendapunt, actie, besluit of notule…" role="combobox" aria-expanded="true" aria-controls="cmdk-lijst" aria-activedescendant={items[cursor] ? `cmdk-optie-${cursor}` : undefined} className="w-full bg-transparent py-3.5 text-[15px] text-ink placeholder:text-ink-faint focus:outline-none focus-visible:outline-none" />
+                <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onInputKey} placeholder="Zoek agendapunt, actie, besluit of notule…" role="combobox" aria-expanded="true" aria-controls="cmdk-lijst" aria-activedescendant={items[cursor] ? `cmdk-optie-${cursor}` : undefined} className="w-full bg-transparent py-3.5 text-[0.9375rem] text-ink placeholder:text-ink-faint focus:outline-none focus-visible:outline-none" />
               </div>
               <ul ref={listRef} id="cmdk-lijst" role="listbox" className="lane-scroll max-h-80 overflow-y-auto p-1.5">
                 {items.length === 0 && <li className="px-3 py-8 text-center text-sm text-ink-faint">Niets gevonden voor “{query}”.</li>}
@@ -75,7 +75,7 @@ export default function CommandPalette() {
                   const showGroup = i === 0 || items[i - 1].group !== item.group
                   return (
                     <li key={`${item.group}-${item.id}`}>
-                      {showGroup && <p className="px-3 pt-2 pb-1 text-[11.5px] font-semibold text-ink-faint">{item.group}</p>}
+                      {showGroup && <p className="px-3 pt-2 pb-1 text-[0.7188rem] font-semibold text-ink-faint">{item.group}</p>}
                       <button id={`cmdk-optie-${i}`} role="option" aria-selected={i === cursor} tabIndex={-1} onClick={item.run} onMouseMove={() => setCursor(i)} className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors duration-75 ${i === cursor ? 'bg-rose-wash' : ''}`}>
                         <Icon className={`size-4 shrink-0 ${i === cursor ? 'text-rose' : 'text-ink-faint'}`} strokeWidth={2.2} />
                         <span className="min-w-0 flex-1">

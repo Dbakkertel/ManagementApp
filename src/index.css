@@ -43,13 +43,19 @@
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-html { scrollbar-gutter: stable; }
+html {
+  scrollbar-gutter: stable;
+  /* Schaal met de schermbreedte: tot 2000px gewoon 100%, daarna vloeiend
+     omhoog tot 125% vanaf ~2800px (ultrawide 3440 = 125%). Alles in de app
+     rekent in rem, dus dit werkt als inzoomen van de hele pagina. */
+  font-size: clamp(100%, calc(100% + (100vw - 2000px) * 0.005), 125%);
+}
 
 body {
   background: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;

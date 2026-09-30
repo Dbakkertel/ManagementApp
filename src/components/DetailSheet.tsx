@@ -44,7 +44,7 @@ export default function DetailSheet({ detail, onClose }: { detail: DetailRef | n
             dragElastic={{ left: 0, right: 0.9 }}
             dragMomentum={false}
             onDragEnd={onDragEnd}
-            className="fixed inset-y-3 right-3 z-40 flex w-[min(460px,calc(100%-1.5rem))] flex-col rounded-[1.5rem] bg-ground-deep/70 p-1.5 shadow-deep backdrop-blur-xl max-md:inset-y-0 max-md:right-0 max-md:w-full max-md:rounded-none max-md:p-0"
+            className="fixed inset-y-3 right-3 z-40 flex w-[min(28.75rem,calc(100%-1.5rem))] flex-col rounded-[1.5rem] bg-ground-deep/70 p-1.5 shadow-deep backdrop-blur-xl max-md:inset-y-0 max-md:right-0 max-md:w-full max-md:rounded-none max-md:p-0"
           >
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.125rem] bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] max-md:rounded-none">
               {detail!.kind === 'agendapunt' && <AgendapuntSheet p={target as Agendapunt} onClose={onClose} />}
@@ -68,9 +68,9 @@ function SheetHead({ tag, tone, categoryId, onClose, children }: { tag: string; 
   return (
     <div className="shrink-0 px-6 pt-5 pb-5" style={{ background: categoryId ? tint(kleur, 10) : undefined }}>
       <div className="flex items-center gap-2">
-        <span className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${chip}`}>{tag}</span>
+        <span className={`rounded-md px-2 py-0.5 text-[0.6875rem] font-semibold ${chip}`}>{tag}</span>
         {naam && (
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-surface/80 px-2 py-0.5 text-[11px] font-semibold" style={{ color: kleur }}>
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-surface/80 px-2 py-0.5 text-[0.6875rem] font-semibold" style={{ color: kleur }}>
             <span className="size-1.5 rounded-full" style={{ background: kleur }} />
             {naam}
           </span>
@@ -92,7 +92,7 @@ function Title({ value, onSave }: { value: string; onSave: (t: string) => void }
       rows={1}
       onBlur={(e) => { const t = e.target.value.trim(); if (t && t !== value) onSave(t) }}
       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); (e.target as HTMLTextAreaElement).blur() } }}
-      className="mt-3 -mx-1.5 block w-[calc(100%+0.75rem)] resize-none rounded-lg bg-transparent px-1.5 text-[22px] leading-[1.2] font-bold tracking-[-0.02em] text-ink transition-colors hover:bg-surface/60 focus:bg-surface/80 focus:outline-none"
+      className="mt-3 -mx-1.5 block w-[calc(100%+0.75rem)] resize-none rounded-lg bg-transparent px-1.5 text-[1.375rem] leading-[1.2] font-bold tracking-[-0.02em] text-ink transition-colors hover:bg-surface/60 focus:bg-surface/80 focus:outline-none"
     />
   )
 }
@@ -101,7 +101,7 @@ function Title({ value, onSave }: { value: string; onSave: (t: string) => void }
 function Spec({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <motion.div variants={rise} className="flex min-h-11 items-center gap-4 border-b border-line/70 py-2">
-      <span className="w-24 shrink-0 text-[12.5px] font-medium text-ink-faint">{label}</span>
+      <span className="w-24 shrink-0 text-[0.7812rem] font-medium text-ink-faint">{label}</span>
       <div className="min-w-0 flex-1 text-right text-sm">{children}</div>
     </motion.div>
   )
@@ -112,7 +112,7 @@ function Section({ title, children, right }: { title: string; children: React.Re
   return (
     <motion.section variants={rise} className="mt-6">
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-[12.5px] font-semibold text-ink-faint">{title}</h3>
+        <h3 className="text-[0.7812rem] font-semibold text-ink-faint">{title}</h3>
         {right}
       </div>
       {children}
@@ -153,12 +153,12 @@ function Herkomst({ meetingId, agendapuntId }: { meetingId?: string; agendapuntI
         {p && (
           <div className="flex items-start gap-3 px-3.5 py-2.5">
             <ListTodo className="mt-0.5 size-4 shrink-0 text-rose" strokeWidth={2} />
-            <div className="min-w-0 text-sm"><p className="text-[11.5px] font-medium text-ink-faint">Agendapunt</p><p className="font-semibold">{p.title}</p></div>
+            <div className="min-w-0 text-sm"><p className="text-[0.7188rem] font-medium text-ink-faint">Agendapunt</p><p className="font-semibold">{p.title}</p></div>
           </div>
         )}
         {m && (
           <Link to={m.status === 'afgerond' ? `/notulen/${m.id}` : '/'} className="group flex items-center gap-3 border-t border-line/70 px-3.5 py-2.5 transition-colors hover:bg-rose-wash">
-            <span className="min-w-0 flex-1 text-sm"><span className="block text-[11.5px] font-medium text-ink-faint">Overleg</span><span className="font-semibold">{m.status === 'afgerond' ? capitalize(formatLong(m.date)) : 'Het lopende overleg'}</span></span>
+            <span className="min-w-0 flex-1 text-sm"><span className="block text-[0.7188rem] font-medium text-ink-faint">Overleg</span><span className="font-semibold">{m.status === 'afgerond' ? capitalize(formatLong(m.date)) : 'Het lopende overleg'}</span></span>
             {m.status === 'afgerond' && <ArrowUpRight className="size-4 text-ink-faint group-hover:text-rose" />}
           </Link>
         )}
@@ -271,9 +271,9 @@ function ActieSheet({ a, onClose }: { a: Actie; onClose: () => void }) {
                 <li key={o.id} className="group relative flex gap-3">
                   <span className="mt-1.5 flex flex-col items-center"><span className={`size-2 rounded-full ${o.meetingId ? 'bg-rose' : 'bg-line-strong'}`} /><span className="mt-1 w-px flex-1 bg-line/80" /></span>
                   <div className="min-w-0 flex-1 pb-1">
-                    <p className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-faint">
+                    <p className="flex items-center gap-1.5 text-[0.6875rem] font-semibold text-ink-faint">
                       <DateField variant="chip" value={o.date.slice(0, 10)} onChange={(v) => v && updateOpmerking(a.id, o.id, { date: v })} clearable={false} quickPicks={false} icon={false} />
-                      {o.meetingId && <span className="rounded bg-rose-soft px-1.5 py-px text-[10px] font-bold text-rose-deep">MT-overleg</span>}
+                      {o.meetingId && <span className="rounded bg-rose-soft px-1.5 py-px text-[0.625rem] font-bold text-rose-deep">MT-overleg</span>}
                     </p>
                     <textarea defaultValue={o.text} rows={1} onBlur={(e) => { const t = e.target.value.trim(); if (t && t !== o.text) updateOpmerking(a.id, o.id, { text: t }) }} className="-mx-1 w-[calc(100%+0.5rem)] resize-none rounded-md bg-transparent px-1 text-sm text-ink transition-colors hover:bg-ground focus:bg-ground focus:outline-none" />
                   </div>

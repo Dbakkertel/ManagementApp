@@ -15,7 +15,7 @@ export default function Guide({ open, onClose }: { open: boolean; onClose: () =>
       {open && (
         <>
           <motion.button key="scrim" aria-label="Sluiten" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={onClose} className="fixed inset-0 z-40 cursor-default bg-plum-deep/40 backdrop-blur-[3px]" />
-          <motion.div key="card" role="dialog" aria-label="Zo werkt de vergadertafel" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }} transition={{ type: 'spring', bounce: 0, duration: 0.45 }} className="fixed inset-x-0 top-[8vh] z-50 mx-auto w-[min(720px,calc(100%-2rem))] rounded-[1.75rem] bg-ground-deep/70 p-1.5 shadow-deep backdrop-blur-xl">
+          <motion.div key="card" role="dialog" aria-label="Zo werkt de vergadertafel" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }} transition={{ type: 'spring', bounce: 0, duration: 0.45 }} className="fixed inset-x-0 top-[8vh] z-50 mx-auto w-[min(45rem,calc(100%-2rem))] rounded-[1.75rem] bg-ground-deep/70 p-1.5 shadow-deep backdrop-blur-xl">
             <div className="rounded-[1.375rem] bg-surface px-8 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] max-md:px-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -30,7 +30,7 @@ export default function Guide({ open, onClose }: { open: boolean; onClose: () =>
                     <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${s.tone}`}><s.icon className="size-4" strokeWidth={2} /></span>
                     <div>
                       <p className="text-sm font-bold"><span className="mr-1.5 text-ink-faint">{i + 1}.</span>{s.title}</p>
-                      <p className="mt-0.5 text-[13px] leading-relaxed text-ink-soft">{s.text}</p>
+                      <p className="mt-0.5 text-[0.8125rem] leading-relaxed text-ink-soft">{s.text}</p>
                     </div>
                   </motion.li>
                 ))}

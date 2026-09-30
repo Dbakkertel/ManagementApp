@@ -126,7 +126,7 @@ function BesluitList({ items, showCategory, inBox }: { items: Besluit[]; showCat
               >
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md text-white" style={{ background: categoryColor(b.categoryId) }}><Gavel className="size-3" strokeWidth={2.4} /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] leading-snug font-semibold text-ink">{b.title}</span>
+                  <span className="block text-[0.875rem] leading-snug font-semibold text-ink">{b.title}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-ink-faint">
                     {formatShort(b.date)}
                     {punt && <span className="truncate">· {punt}</span>}

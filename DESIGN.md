@@ -179,6 +179,8 @@ Alle zeven zijn gedempt en halen ≥4,5:1 op crème, zodat ze als tekst kunnen d
 
 ## Layout
 
+**Schermschaal (30-09-2026):** alle maten staan in rem. De basisgrootte groeit met de schermbreedte: 100% tot 2000px, daarna vloeiend tot 125% vanaf ~2800px (ultrawide 3440 = 125%, QHD 2560 ≈ 117%). Dat werkt als inzoomen van de hele pagina; uitklapmenu's schalen mee via `rootScale()`. Nieuwe maten altijd in rem, nooit in px (behalve ringen, vervaging en schaduw).
+
 Volledig-scherm werkblad (`h-dvh`): sticky header (64px, crème met blur) en daaronder een 3-koloms grid met verende kolombreedtes (`1.15fr 1fr 1fr` in rust, `1.55fr 1fr 1fr` tijdens de vergadering). Elke baan is een witte kaart met eigen scroll; de pagina zelf scrolt niet. Onder 1024px worden de banen tabs (Agenda/Vergadering · Acties · Besluiten). Detail opent als zwevend paneel van rechts (460px); presentatie is een fullscreen laag. Notule is de enige aparte pagina (document, max-w-3xl).
 
 ## Elevation & Depth

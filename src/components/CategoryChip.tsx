@@ -16,7 +16,7 @@ export function CategoryChip({ categoryId, size = 'sm' }: { categoryId: string; 
       title={active ? 'Focus opheffen' : `Alleen ${name} tonen`}
       style={{ color, background: active ? tint(color, 22) : tint(color, 11) }}
       className={`inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-md font-semibold transition-[filter,transform] duration-150 hover:brightness-95 active:scale-95 ${
-        size === 'md' ? 'px-2 py-0.5 text-[11px]' : 'px-1.5 py-px text-[11px]'
+        size === 'md' ? 'px-2 py-0.5 text-[0.6875rem]' : 'px-1.5 py-px text-[0.6875rem]'
       }`}
     >
       <span className="size-1.5 shrink-0 rounded-full" style={{ background: color }} />

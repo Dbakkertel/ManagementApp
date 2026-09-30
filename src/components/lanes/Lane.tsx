@@ -39,11 +39,11 @@ export function Lane({
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             {icon && <span className={`grid size-8 shrink-0 place-items-center rounded-[0.625rem] ${tile}`}>{icon}</span>}
             <div className="min-w-0">
-              <h2 className="flex items-baseline gap-2 text-[15px] font-bold tracking-tight">
+              <h2 className="flex items-baseline gap-2 text-[0.9375rem] font-bold tracking-tight">
                 {title}
                 {count !== undefined && <span className="text-xs font-semibold whitespace-nowrap text-ink-faint">{count}</span>}
               </h2>
-              {subtitle && <p className="truncate text-[11px] text-ink-faint max-sm:hidden">{subtitle}</p>}
+              {subtitle && <p className="truncate text-[0.6875rem] text-ink-faint max-sm:hidden">{subtitle}</p>}
             </div>
           </div>
           <div className="ml-auto flex shrink-0 items-center gap-1">{actions}</div>
@@ -57,7 +57,7 @@ export function Lane({
 export function LaneGroupTitle({ children, tone = 'default', right }: { children: ReactNode; tone?: 'default' | 'live'; right?: ReactNode }) {
   return (
     <div className="flex items-center justify-between px-4 pt-4 pb-1.5">
-      <h3 className={`text-[12px] font-semibold ${tone === 'live' ? 'text-rose-deep' : 'text-ink-faint'}`}>{children}</h3>
+      <h3 className={`text-[0.75rem] font-semibold ${tone === 'live' ? 'text-rose-deep' : 'text-ink-faint'}`}>{children}</h3>
       {right}
     </div>
   )
@@ -75,10 +75,10 @@ export function MeetingBox({ tone = 'rose', count, empty, children }: { tone?: '
           <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${dot}`} />
           <span className={`relative inline-flex size-2 rounded-full ${dot}`} />
         </span>
-        <h3 className={`text-[13px] font-bold ${text}`}>Uit dit overleg</h3>
-        <span className={`ml-auto rounded-md bg-surface/80 px-1.5 py-px text-[11px] font-bold tabular-nums ${text}`}>{count}</span>
+        <h3 className={`text-[0.8125rem] font-bold ${text}`}>Uit dit overleg</h3>
+        <span className={`ml-auto rounded-md bg-surface/80 px-1.5 py-px text-[0.6875rem] font-bold tabular-nums ${text}`}>{count}</span>
       </div>
-      {count === 0 ? <p className="px-3 pt-0.5 pb-3 text-[12.5px] text-ink-faint">{empty}</p> : <div className="pb-1.5">{children}</div>}
+      {count === 0 ? <p className="px-3 pt-0.5 pb-3 text-[0.7812rem] text-ink-faint">{empty}</p> : <div className="pb-1.5">{children}</div>}
     </motion.section>
   )
 }
@@ -87,8 +87,8 @@ export function MeetingBox({ tone = 'rose', count, empty, children }: { tone?: '
 export function LaneSectionTitle({ children, count }: { children: ReactNode; count?: number }) {
   return (
     <div className="mx-2 mt-4 mb-0.5 flex items-center gap-2.5 border-t border-line pt-3 pl-1.5">
-      <h3 className="text-[13px] font-bold text-ink-soft">{children}</h3>
-      {count !== undefined && <span className="text-[12px] font-semibold text-ink-faint tabular-nums">{count}</span>}
+      <h3 className="text-[0.8125rem] font-bold text-ink-soft">{children}</h3>
+      {count !== undefined && <span className="text-[0.75rem] font-semibold text-ink-faint tabular-nums">{count}</span>}
     </div>
   )
 }
@@ -96,7 +96,7 @@ export function LaneSectionTitle({ children, count }: { children: ReactNode; cou
 /** Mini-schakelaar in een baankop, bijv. Categorie | Deadline. */
 export function LaneToggle<T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="flex rounded-lg bg-ground-deep p-0.5 text-[11px] font-semibold">
+    <div className="flex rounded-lg bg-ground-deep p-0.5 text-[0.6875rem] font-semibold">
       {options.map((o) => (
         <button
           key={o.id}
@@ -184,10 +184,10 @@ export function CollapsibleGroup({
             <ChevronRight className="size-3.5" strokeWidth={2.4} />
           </motion.span>
           {color && <span className="size-2 shrink-0 rounded-full" style={{ background: color }} />}
-          <span className={`truncate text-[13px] font-semibold ${color ? '' : open ? toneCls : 'text-ink-soft'}`} style={titleStyle}>{title}</span>
+          <span className={`truncate text-[0.8125rem] font-semibold ${color ? '' : open ? toneCls : 'text-ink-soft'}`} style={titleStyle}>{title}</span>
           {badge}
           {count !== undefined && (
-            <span className={`ml-auto shrink-0 rounded-md px-1.5 py-px text-[11px] font-bold tabular-nums ${count === 0 ? 'text-ink-faint/60' : open ? 'bg-ground-deep text-ink-soft' : 'bg-ground text-ink-soft'}`}>{count}</span>
+            <span className={`ml-auto shrink-0 rounded-md px-1.5 py-px text-[0.6875rem] font-bold tabular-nums ${count === 0 ? 'text-ink-faint/60' : open ? 'bg-ground-deep text-ink-soft' : 'bg-ground text-ink-soft'}`}>{count}</span>
           )}
         </button>
         {onFocus && (
