@@ -63,6 +63,36 @@ export function LaneGroupTitle({ children, tone = 'default', right }: { children
   )
 }
 
+/** Tijdens de vergadering: eigen gekleurd vak voor wat uit dít overleg komt. */
+export function MeetingBox({ tone = 'rose', count, empty, children }: { tone?: 'rose' | 'plum'; count: number; empty: string; children: ReactNode }) {
+  const shell = tone === 'plum' ? 'bg-plum-soft/50 ring-plum/15' : 'bg-rose-wash ring-rose/20'
+  const text = tone === 'plum' ? 'text-plum' : 'text-rose-deep'
+  const dot = tone === 'plum' ? 'bg-plum' : 'bg-rose'
+  return (
+    <motion.section layout transition={{ type: 'spring', bounce: 0, duration: 0.4 }} className={`mx-2 mt-2 rounded-xl ring-1 ${shell}`}>
+      <div className="flex items-center gap-2 px-3 pt-2.5 pb-1">
+        <span className="relative flex size-2">
+          <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${dot}`} />
+          <span className={`relative inline-flex size-2 rounded-full ${dot}`} />
+        </span>
+        <h3 className={`text-[13px] font-bold ${text}`}>Uit dit overleg</h3>
+        <span className={`ml-auto rounded-md bg-surface/80 px-1.5 py-px text-[11px] font-bold tabular-nums ${text}`}>{count}</span>
+      </div>
+      {count === 0 ? <p className="px-3 pt-0.5 pb-3 text-[12.5px] text-ink-faint">{empty}</p> : <div className="pb-1.5">{children}</div>}
+    </motion.section>
+  )
+}
+
+/** Kop die een baan in twee delen splitst, bijv. "Lopende acties". */
+export function LaneSectionTitle({ children, count }: { children: ReactNode; count?: number }) {
+  return (
+    <div className="mx-2 mt-4 mb-0.5 flex items-center gap-2.5 border-t border-line pt-3 pl-1.5">
+      <h3 className="text-[13px] font-bold text-ink-soft">{children}</h3>
+      {count !== undefined && <span className="text-[12px] font-semibold text-ink-faint tabular-nums">{count}</span>}
+    </div>
+  )
+}
+
 /** Mini-schakelaar in een baankop, bijv. Categorie | Deadline. */
 export function LaneToggle<T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   return (

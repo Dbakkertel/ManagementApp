@@ -5,7 +5,7 @@ import { useStore } from '../../data/store'
 import type { Besluit } from '../../types'
 import { useTafel } from '../tafel-context'
 import { EASE, SPRING, iconBtn } from '../ui'
-import { CollapsibleGroup, Lane, LaneGroupTitle, LaneToggle, useOpenGroups, usePersisted } from './Lane'
+import { CollapsibleGroup, Lane, LaneSectionTitle, LaneToggle, MeetingBox, useOpenGroups, usePersisted } from './Lane'
 import { CategoryChip } from '../CategoryChip'
 import { QuickForm } from './QuickForm'
 import { formatMonth, formatShort } from '../../lib/format'
@@ -68,7 +68,7 @@ export default function BesluitenLane() {
         )}
       </AnimatePresence>
 
-      {sorted.length === 0 && !adding && (
+      {sorted.length === 0 && !adding && !activeMeetingId && (
         <div className="px-6 py-12 text-center">
           <Gavel className="mx-auto size-6 text-ink-faint" strokeWidth={1.75} />
           <p className="mt-2 text-sm font-semibold text-ink-soft">Nog geen besluiten</p>
@@ -76,10 +76,12 @@ export default function BesluitenLane() {
         </div>
       )}
 
-      {fromMeeting.length > 0 && (
+      {activeMeetingId && (
         <>
-          <LaneGroupTitle tone="live">Uit dit overleg</LaneGroupTitle>
-          <BesluitList items={fromMeeting} showCategory />
+          <MeetingBox tone="plum" count={fromMeeting.length} empty="Nog geen besluiten vastgelegd.">
+            <BesluitList items={fromMeeting} showCategory inBox />
+          </MeetingBox>
+          {rest.length > 0 && <LaneSectionTitle count={rest.length}>Eerdere besluiten</LaneSectionTitle>}
         </>
       )}
       {groups.map((g) => {
@@ -104,7 +106,7 @@ export default function BesluitenLane() {
   )
 }
 
-function BesluitList({ items, showCategory }: { items: Besluit[]; showCategory?: boolean }) {
+function BesluitList({ items, showCategory, inBox }: { items: Besluit[]; showCategory?: boolean; inBox?: boolean }) {
   const { openDetail, isFlashed } = useTafel()
   const { agendapunt, categoryColor } = useStore()
   return (
@@ -120,7 +122,7 @@ function BesluitList({ items, showCategory }: { items: Besluit[]; showCategory?:
                 animate={{ backgroundColor: 'rgba(244,226,235,0)' }}
                 transition={{ duration: 2.4, ease: 'easeOut' }}
                 onClick={() => openDetail({ kind: 'besluit', id: b.id })}
-                className="mx-1.5 flex w-[calc(100%-0.75rem)] cursor-pointer items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-100 hover:bg-plum-soft/60 active:bg-plum-soft"
+                className={`mx-1.5 flex w-[calc(100%-0.75rem)] cursor-pointer items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-100 ${inBox ? 'hover:bg-surface/80 active:bg-surface' : 'hover:bg-plum-soft/60 active:bg-plum-soft'}`}
               >
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md text-white" style={{ background: categoryColor(b.categoryId) }}><Gavel className="size-3" strokeWidth={2.4} /></span>
                 <span className="min-w-0 flex-1">

@@ -5,7 +5,7 @@ import { useStore } from '../../data/store'
 import type { Actie } from '../../types'
 import { useTafel } from '../tafel-context'
 import { EASE, SPRING, StatusDot, iconBtn } from '../ui'
-import { CollapsibleGroup, Lane, LaneGroupTitle, LaneToggle, useOpenGroups, usePersisted } from './Lane'
+import { CollapsibleGroup, Lane, LaneSectionTitle, LaneToggle, MeetingBox, useOpenGroups, usePersisted } from './Lane'
 import { CategoryChip } from '../CategoryChip'
 import { QuickForm } from './QuickForm'
 import { deadlineLabel } from '../../lib/format'
@@ -78,6 +78,7 @@ export default function ActiesLane() {
             placeholder="Wat moet er gebeuren?"
             extraPlaceholder="Door — bijv. Ineke of Teammanagers"
             withDate
+            withNote
             withCategory
             defaultCategoryId={currentCategoryId}
             onCancel={() => setAdding(false)}
@@ -89,6 +90,7 @@ export default function ActiesLane() {
                 meetingId: activeMeetingId,
                 door: v.extra || undefined,
                 deadline: v.date || undefined,
+                toelichting: v.note || undefined,
               })
               flash(a.id)
               setAdding(false)
@@ -97,7 +99,7 @@ export default function ActiesLane() {
         )}
       </AnimatePresence>
 
-      {open.length === 0 && !adding && (
+      {open.length === 0 && !adding && !activeMeetingId && (
         <div className="px-6 py-12 text-center">
           <ListTodo className="mx-auto size-6 text-ink-faint" strokeWidth={1.75} />
           <p className="mt-2 text-sm font-semibold text-ink-soft">Geen open acties</p>
@@ -105,10 +107,12 @@ export default function ActiesLane() {
         </div>
       )}
 
-      {fromMeeting.length > 0 && (
+      {activeMeetingId && (
         <>
-          <LaneGroupTitle tone="live">Uit dit overleg</LaneGroupTitle>
-          <ActieList items={fromMeeting} onStatus={statusFn} showCategory />
+          <MeetingBox count={fromMeeting.length} empty="Nog geen acties vastgelegd. Wat je nu toevoegt, komt hier te staan.">
+            <ActieList items={fromMeeting} onStatus={statusFn} showCategory inBox />
+          </MeetingBox>
+          {rest.length > 0 && <LaneSectionTitle count={rest.length}>Lopende acties</LaneSectionTitle>}
         </>
       )}
       {groups.map((g) => {
@@ -152,7 +156,7 @@ export default function ActiesLane() {
   )
 }
 
-function ActieList({ items, onStatus, showCategory }: { items: Actie[]; onStatus: (id: string, s: Actie['status']) => void; showCategory?: boolean }) {
+function ActieList({ items, onStatus, showCategory, inBox }: { items: Actie[]; onStatus: (id: string, s: Actie['status']) => void; showCategory?: boolean; inBox?: boolean }) {
   const { openDetail, isFlashed } = useTafel()
   return (
     <ul>
@@ -166,7 +170,7 @@ function ActieList({ items, onStatus, showCategory }: { items: Actie[]; onStatus
                 initial={{ backgroundColor: fresh ? 'rgba(253,227,235,0.95)' : 'rgba(253,227,235,0)' }}
                 animate={{ backgroundColor: 'rgba(253,227,235,0)' }}
                 transition={{ duration: 2.4, ease: 'easeOut' }}
-                className="mx-1.5 flex items-start gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-100 hover:bg-rose-wash active:bg-rose-soft/60"
+                className={`mx-1.5 flex items-start gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-100 ${inBox ? 'hover:bg-surface/80 active:bg-surface' : 'hover:bg-rose-wash active:bg-rose-soft/60'}`}
                 onClick={() => openDetail({ kind: 'actie', id: a.id })}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail({ kind: 'actie', id: a.id }) } }}
                 role="button"

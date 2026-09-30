@@ -307,8 +307,8 @@ function AddRolled({ meetingId, categoryId, agendapuntId, compact }: { meetingId
     <div className={`no-print ${compact ? 'mt-1.5' : 'mt-3'}`}>
       <AnimatePresence initial={false} mode="wait">
         {mode === 'actie' && (
-          <QuickForm key="a" label="Actie toevoegen" placeholder="Wat moet er gebeuren?" extraPlaceholder="Door" withDate submitLabel="Toevoegen" onCancel={() => setMode(null)}
-            onSubmit={(v) => { addActie({ title: v.title, categoryId, agendapuntId, meetingId, door: v.extra || undefined, deadline: v.date || undefined }); setMode(null) }} />
+          <QuickForm key="a" label="Actie toevoegen" placeholder="Wat moet er gebeuren?" extraPlaceholder="Door" withDate withNote submitLabel="Toevoegen" onCancel={() => setMode(null)}
+            onSubmit={(v) => { addActie({ title: v.title, categoryId, agendapuntId, meetingId, door: v.extra || undefined, deadline: v.date || undefined, toelichting: v.note || undefined }); setMode(null) }} />
         )}
         {mode === 'besluit' && (
           <QuickForm key="b" tone="plum" label="Besluit toevoegen" placeholder="Wat is besloten?" extraPlaceholder="Onderbouwing (optioneel)" submitLabel="Toevoegen" onCancel={() => setMode(null)}

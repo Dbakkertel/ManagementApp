@@ -10,6 +10,8 @@ export interface QuickFormValues {
   extra: string
   date: string
   categoryId?: string
+  /** Toelichting (alleen gevuld als withNote aan staat) */
+  note: string
 }
 
 /** Compact inline-formulier voor nieuwe punten/acties/besluiten binnen een baan. */
@@ -19,6 +21,8 @@ export function QuickForm({
   extraPlaceholder,
   withDate,
   withCategory,
+  withNote,
+  notePlaceholder = 'Toelichting (optioneel) — context of afspraken',
   defaultCategoryId,
   submitLabel = 'Toevoegen',
   onSubmit,
@@ -30,6 +34,9 @@ export function QuickForm({
   extraPlaceholder?: string
   withDate?: boolean
   withCategory?: boolean
+  /** Extra tekstvak voor toelichting/context */
+  withNote?: boolean
+  notePlaceholder?: string
   defaultCategoryId?: string
   submitLabel?: string
   onSubmit: (v: QuickFormValues) => void
@@ -41,12 +48,13 @@ export function QuickForm({
   const [title, setTitle] = useState('')
   const [extra, setExtra] = useState('')
   const [date, setDate] = useState('')
+  const [note, setNote] = useState('')
   const [categoryId, setCategoryId] = useState(defaultCategoryId ?? cats[0]?.id ?? 'c-overig')
 
   const submit = () => {
     const t = title.trim()
     if (!t) return
-    onSubmit({ title: t, extra: extra.trim(), date, categoryId: withCategory ? categoryId : undefined })
+    onSubmit({ title: t, extra: extra.trim(), date, categoryId: withCategory ? categoryId : undefined, note: withNote ? note.trim() : '' })
   }
 
   return (
@@ -89,6 +97,20 @@ export function QuickForm({
             <div className="w-40 shrink-0"><DateField value={date || undefined} onChange={(v) => setDate(v ?? '')} placeholder="Deadline" /></div>
           )}
         </div>
+      )}
+      {withNote && (
+        <textarea
+          className={`${inputCls} mt-2 min-h-[4.5rem] resize-none py-2 leading-relaxed`}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          onKeyDown={(e) => {
+            // Enter = nieuwe regel; ⌘/Ctrl+Enter = opslaan
+            if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submit() }
+            if (e.key === 'Escape') onCancel()
+          }}
+          placeholder={notePlaceholder}
+          rows={2}
+        />
       )}
       {withCategory && (
         <div className="mt-2"><SelectField value={categoryId} options={cats.map((c) => ({ id: c.id, label: c.name }))} onChange={setCategoryId} /></div>

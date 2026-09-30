@@ -419,8 +419,8 @@ function StepCard({ meeting: m, section, item, stepNo, stepTotal, onPrev, onNext
 
       <AnimatePresence initial={false} mode="wait">
         {adding === 'actie' && (
-          <QuickForm key="actie" label={item ? 'Nieuwe actie uit dit punt' : `Nieuwe actie · ${section.title}`} placeholder="Wat moet er gebeuren?" extraPlaceholder="Door — bijv. Ineke of Teammanagers" withDate submitLabel="Actie vastleggen" onCancel={() => setAdding(null)}
-            onSubmit={(v) => { const a = addActie({ title: v.title, categoryId: section.categoryId === 'c-opening' || section.categoryId === 'c-rondvraag' ? 'c-overig' : section.categoryId, agendapuntId: item?.agendapuntId, meetingId: m.id, door: v.extra || undefined, deadline: v.date || undefined }); flash(a.id); setAdding(null) }} />
+          <QuickForm key="actie" label={item ? 'Nieuwe actie uit dit punt' : `Nieuwe actie · ${section.title}`} placeholder="Wat moet er gebeuren?" extraPlaceholder="Door — bijv. Ineke of Teammanagers" withDate withNote submitLabel="Actie vastleggen" onCancel={() => setAdding(null)}
+            onSubmit={(v) => { const a = addActie({ title: v.title, categoryId: section.categoryId === 'c-opening' || section.categoryId === 'c-rondvraag' ? 'c-overig' : section.categoryId, agendapuntId: item?.agendapuntId, meetingId: m.id, door: v.extra || undefined, deadline: v.date || undefined, toelichting: v.note || undefined }); flash(a.id); setAdding(null) }} />
         )}
         {adding === 'besluit' && (
           <QuickForm key="besluit" tone="plum" label={item ? 'Besluit uit dit punt' : `Besluit · ${section.title}`} placeholder="Wat heeft het MT besloten?" extraPlaceholder="Onderbouwing (optioneel)" submitLabel="Besluit vastleggen" onCancel={() => setAdding(null)}
