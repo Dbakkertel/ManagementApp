@@ -97,6 +97,8 @@ interface StoreAPI {
   deleteActie: (id: string) => void
 
   addBesluit: (b: Partial<Besluit> & { title: string; categoryId: string }) => Besluit
+  /** Actie wordt besluit: zelfde titel, categorie en herkomst; toelichting + opmerkingen gaan mee; de actie verdwijnt. */
+  convertActieToBesluit: (actieId: string, meetingId?: string) => Besluit | undefined
   updateBesluit: (id: string, patch: Partial<Besluit>) => void
   deleteBesluit: (id: string) => void
 
@@ -262,6 +264,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const item: Besluit = { date: todayISO(), ...b, id: uid() }
         setDb((d) => ({ ...d, besluiten: [item, ...d.besluiten] }))
         return item
+      },
+      convertActieToBesluit: (actieId, meetingId) => {
+        const a = db.acties.find((x) => x.id === actieId)
+        if (!a) return undefined
+        const fmt = (iso: string) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })
+        const notes = a.opmerkingen.filter((o) => o.text.trim() && o.text.trim() !== 'Afgerond.').map((o) => `${fmt(o.date)}: ${o.text.trim()}`)
+        const toelichting = [a.toelichting?.trim(), notes.length ? notes.join('\n') : ''].filter(Boolean).join('\n\n') || undefined
+        const b: Besluit = {
+          id: uid(),
+          title: a.title,
+          categoryId: a.categoryId,
+          agendapuntId: a.agendapuntId,
+          // Omgezet tijdens een overleg = besloten in dát overleg; anders blijft de herkomst van de actie staan
+          meetingId: meetingId ?? a.meetingId,
+          date: todayISO(),
+          toelichting,
+        }
+        setDb((d) => ({ ...d, acties: d.acties.filter((x) => x.id !== actieId), besluiten: [b, ...d.besluiten] }))
+        return b
       },
       updateBesluit: (id, patch) =>
         setDb((d) => ({ ...d, besluiten: d.besluiten.map((b) => (b.id === id ? { ...b, ...patch } : b)) })),

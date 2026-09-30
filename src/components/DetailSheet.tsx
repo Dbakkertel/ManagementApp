@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, type PanInfo, type Variants } from 'framer-motion'
 import { ArrowUpRight, CalendarPlus, Check, Gavel, ListPlus, ListTodo, MessageSquarePlus, RotateCcw, X } from 'lucide-react'
@@ -233,8 +233,8 @@ function AgendapuntSheet({ p, onClose }: { p: Agendapunt; onClose: () => void })
 /* ── Actie ─────────────────────────────────────────────────────── */
 
 function ActieSheet({ a, onClose }: { a: Actie; onClose: () => void }) {
-  const { categories, updateActie, setActieStatus, deleteActie, addOpmerking, updateOpmerking, deleteOpmerking, addAgendapunt } = useStore()
-  const { activeMeetingId } = useTafel()
+  const { categories, updateActie, setActieStatus, deleteActie, addOpmerking, updateOpmerking, deleteOpmerking, addAgendapunt, convertActieToBesluit } = useStore()
+  const { activeMeetingId, openDetail, flash } = useTafel()
   const [opm, setOpm] = useState('')
   // Tijdens een overleg hoort de opmerking bij dat overleg en komt zo in de notule terecht
   const save = () => { const t = opm.trim(); if (!t) return; addOpmerking(a.id, t, activeMeetingId); setOpm('') }
@@ -295,10 +295,37 @@ function ActieSheet({ a, onClose }: { a: Actie; onClose: () => void }) {
               <CalendarPlus className="size-3.5 text-rose" strokeWidth={2} />Op de agenda zetten
             </button>
           )}
+          <ConvertToBesluit onConfirm={() => {
+            const b = convertActieToBesluit(a.id, activeMeetingId)
+            if (!b) return
+            flash(b.id)
+            openDetail({ kind: 'besluit', id: b.id })
+          }} />
         </ActionRow>
         <Footer created={a.createdAt} onDelete={() => { deleteActie(a.id); onClose() }} />
       </motion.div>
     </>
+  )
+}
+
+/** Tweestaps: eerste klik vraagt, tweede klik zet de actie om naar een besluit. */
+function ConvertToBesluit({ onConfirm }: { onConfirm: () => void }) {
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    if (!armed) return
+    const t = setTimeout(() => setArmed(false), 4000)
+    return () => clearTimeout(t)
+  }, [armed])
+  return (
+    <button
+      className={`${smartBtn} ${armed ? 'border-plum bg-plum text-blush hover:border-plum-deep hover:bg-plum-deep' : ''}`}
+      title="De actie verdwijnt en komt als besluit in de lijst, met dezelfde titel, categorie, toelichting en opmerkingen"
+      onClick={() => (armed ? onConfirm() : setArmed(true))}
+      onBlur={() => setArmed(false)}
+    >
+      <Gavel className={`size-3.5 ${armed ? 'text-blush' : 'text-plum'}`} strokeWidth={2} />
+      {armed ? 'Zeker? Omzetten' : 'Omzetten naar besluit'}
+    </button>
   )
 }
 
