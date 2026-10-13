@@ -5,7 +5,9 @@ export interface ActieUpdate { a: Actie; opm: Opmerking[] }
 /** Opmerkingen die tijdens dit overleg bij een actie zijn geschreven.
  *  Nieuwe opmerkingen dragen de meetingId; oudere zonder id vallen terug op het tijdvak van het overleg. */
 export function opmerkingenIn(a: Actie, m: Meeting): Opmerking[] {
-  const end = m.endedAt ?? '9999'
+  // Zonder eindtijd (bijv. notulen uit de oude lijst) is er geen tijdvak: alleen expliciet gekoppelde opmerkingen
+  if (!m.endedAt) return a.opmerkingen.filter((o) => o.meetingId === m.id)
+  const end = m.endedAt
   return a.opmerkingen.filter((o) => (o.meetingId ? o.meetingId === m.id : o.date >= m.startedAt && o.date <= end))
 }
 

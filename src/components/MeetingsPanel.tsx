@@ -115,10 +115,14 @@ export default function MeetingsPanel({ open, onClose }: { open: boolean; onClos
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="block truncate text-[0.875rem] font-semibold text-ink">{m.title}</span>
-                                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[0.75rem] text-ink-faint">
-                                  <span>{formatTime(m.startedAt)}{m.endedAt ? `–${formatTime(m.endedAt)}` : ''}{dur ? ` · ${dur} min` : ''}</span>
-                                  <span>· {c.besproken}/{c.totaal} besproken</span>
-                                </span>
+                                {(m.endedAt || c.totaal > 0) ? (
+                                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[0.75rem] text-ink-faint">
+                                    {m.endedAt && <span>{formatTime(m.startedAt)}–{formatTime(m.endedAt)}{dur ? ` · ${dur} min` : ''}</span>}
+                                    {c.totaal > 0 && <span>{m.endedAt ? '· ' : ''}{c.besproken}/{c.totaal} besproken</span>}
+                                  </span>
+                                ) : (
+                                  <span className="mt-0.5 block text-[0.75rem] text-ink-faint">Verslag uit de oude lijst</span>
+                                )}
                                 <span className="mt-1 flex items-center gap-3 text-[0.75rem] font-semibold">
                                   <span className="inline-flex items-center gap-1 text-rose-deep"><ListTodo className="size-3" strokeWidth={2.4} />{c.acties}</span>
                                   <span className="inline-flex items-center gap-1 text-plum"><Gavel className="size-3" strokeWidth={2.4} />{c.besluiten}</span>
