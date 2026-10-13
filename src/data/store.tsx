@@ -109,7 +109,7 @@ interface StoreAPI {
   setItemOutcomeAfter: (meetingId: string, sectionId: string, itemId: string, outcome: 'niet_besproken' | ItemOutcome) => void
   updateSection: (meetingId: string, sectionId: string, patch: Partial<MeetingSection>) => void
   updateItem: (meetingId: string, sectionId: string, itemId: string, patch: Partial<MeetingItem>) => void
-  addItemToSection: (meetingId: string, sectionId: string, title: string) => void
+  addItemToSection: (meetingId: string, sectionId: string, title: string, toelichting?: string) => void
   endMeeting: (meetingId: string) => void
   /** Afbreken zonder notule: vergadering verdwijnt, vastgelegde acties/besluiten blijven op de lijst. */
   cancelMeeting: (meetingId: string) => void
@@ -360,12 +360,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             s.id === sectionId ? { ...s, items: s.items.map((i) => (i.id === itemId ? { ...i, ...patch } : i)) } : s,
           ),
         })),
-      addItemToSection: (meetingId, sectionId, title) => {
+      addItemToSection: (meetingId, sectionId, title, toelichting) => {
         setDb((d) => {
           const m = d.meetings.find((x) => x.id === meetingId)
           const s = m?.sections.find((x) => x.id === sectionId)
           if (!m || !s) return d
-          const p: Agendapunt = { id: uid(), title, categoryId: s.categoryId, createdAt: todayISO(), status: 'open' }
+          const p: Agendapunt = { id: uid(), title, categoryId: s.categoryId, createdAt: todayISO(), status: 'open', toelichting }
           const item: MeetingItem = { id: uid(), agendapuntId: p.id, title, notes: '', status: 'te_bespreken', outcome: 'blijft_staan' }
           return {
             ...d,

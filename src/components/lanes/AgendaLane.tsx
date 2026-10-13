@@ -46,14 +46,16 @@ function StandingAgenda() {
           <QuickForm
             key="top"
             label="Nieuw agendapunt"
-            placeholder="Waar gaat het over?"
+            placeholder="Agendapunt"
             extraPlaceholder="Ingebracht door (optioneel)"
+            withNote
+            notePlaceholder="Toelichting (optioneel) — waar gaat het over, wat moet eruit komen?"
             withCategory
             defaultCategoryId={focusCategoryId ?? cats[0]?.id}
             onCancel={() => setAddingTop(false)}
             onSubmit={(v) => {
               const categoryId = v.categoryId ?? cats[0]?.id ?? 'c-overig'
-              addAgendapunt({ title: v.title, categoryId, ingebrachtDoor: v.extra || undefined })
+              addAgendapunt({ title: v.title, categoryId, ingebrachtDoor: v.extra || undefined, toelichting: v.note || undefined })
               setOpen(categoryId, true)
               setAddingTop(false)
             }}
@@ -75,7 +77,7 @@ function StandingAgenda() {
             onFocus={() => setFocusCategory(focusCategoryId === c.id ? undefined : c.id)}
             onToggleOpen={() => setOpen(c.id, !isOpen(c.id, false))}
             onToggleAdd={() => { if (addingIn !== c.id) setOpen(c.id, true); setAddingIn(addingIn === c.id ? null : c.id) }}
-            onAdd={(title, door) => { addAgendapunt({ title, categoryId: c.id, ingebrachtDoor: door || undefined }); setAddingIn(null) }}
+            onAdd={(title, door, note) => { addAgendapunt({ title, categoryId: c.id, ingebrachtDoor: door || undefined, toelichting: note || undefined }); setAddingIn(null) }}
             onOpen={(id) => openDetail({ kind: 'agendapunt', id })}
           />
         ))}
@@ -97,7 +99,7 @@ function CategoryBlock({ id, name, color, items, adding, open, focused, onFocus,
   onFocus: () => void
   onToggleOpen: () => void
   onToggleAdd: () => void
-  onAdd: (title: string, door: string) => void
+  onAdd: (title: string, door: string, note: string) => void
   onOpen: (id: string) => void
 }) {
   const controls = useDragControls()
@@ -135,8 +137,8 @@ function CategoryBlock({ id, name, color, items, adding, open, focused, onFocus,
       >
         <AnimatePresence initial={false}>
           {adding && (
-            <QuickForm key="form" label={`Nieuw agendapunt · ${name}`} placeholder="Waar gaat het over?" extraPlaceholder="Ingebracht door (optioneel)" onCancel={onToggleAdd}
-              onSubmit={(v) => onAdd(v.title, v.extra)} />
+            <QuickForm key="form" label={`Nieuw agendapunt · ${name}`} placeholder="Agendapunt" extraPlaceholder="Ingebracht door (optioneel)" withNote notePlaceholder="Toelichting (optioneel) — waar gaat het over, wat moet eruit komen?" onCancel={onToggleAdd}
+              onSubmit={(v) => onAdd(v.title, v.extra, v.note)} />
           )}
         </AnimatePresence>
         {items.length === 0 ? (
@@ -308,12 +310,14 @@ function LiveAgenda({ meeting: m, onEnd }: { meeting: Meeting; onEnd: () => void
               <QuickForm
                 key="add"
                 label="Punt toevoegen aan dit overleg"
-                placeholder="Waar gaat het over?"
+                placeholder="Agendapunt"
+                withNote
+                notePlaceholder="Toelichting (optioneel) — waar gaat het over, wat moet eruit komen?"
                 withCategory
                 onCancel={() => setAddingTo(null)}
                 onSubmit={(v) => {
                   const sec = m.sections.find((s) => s.categoryId === v.categoryId)
-                  if (sec) addItemToSection(m.id, sec.id, v.title)
+                  if (sec) addItemToSection(m.id, sec.id, v.title, v.note || undefined)
                   setAddingTo(null)
                 }}
               />
@@ -562,8 +566,8 @@ function NextTimeForm() {
     <div className="mt-3">
       <AnimatePresence initial={false}>
         {open ? (
-          <QuickForm key="f" label="Agendapunt voor het volgende overleg" placeholder="Waar gaat het over?" extraPlaceholder="Ingebracht door" withCategory onCancel={() => setOpen(false)}
-            onSubmit={(v) => { addAgendapunt({ title: v.title, categoryId: v.categoryId ?? 'c-overig', ingebrachtDoor: v.extra || undefined }); setAdded((x) => [...x, v.title]); setOpen(false) }} />
+          <QuickForm key="f" label="Agendapunt voor het volgende overleg" placeholder="Agendapunt" extraPlaceholder="Ingebracht door" withNote notePlaceholder="Toelichting (optioneel) — waar gaat het over, wat moet eruit komen?" withCategory onCancel={() => setOpen(false)}
+            onSubmit={(v) => { addAgendapunt({ title: v.title, categoryId: v.categoryId ?? 'c-overig', ingebrachtDoor: v.extra || undefined, toelichting: v.note || undefined }); setAdded((x) => [...x, v.title]); setOpen(false) }} />
         ) : (
           <button key="b" onClick={() => setOpen(true)} className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-ink-soft transition-colors hover:bg-ground hover:text-ink">
             <Plus className="size-3.5" strokeWidth={2.2} />Punt voor het volgende overleg
