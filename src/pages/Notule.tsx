@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronLeft, Copy, Download, Gavel, ListTodo, Loader2, MessageSquare, Pencil, Plus, Sparkles } from 'lucide-react'
 import { useStore } from '../data/store'
 import type { Actie, Besluit, Meeting, MeetingItem, MeetingSection } from '../types'
-import { actieUpdates, opmerkingenIn, type ActieUpdate } from '../lib/notule'
-import { ConfirmDelete, STATUS_META, StatusDot, btnGhost, btnSecondary, EASE } from '../components/ui'
+import { actieUpdates, actielijstOp, opmerkingenIn, type ActieUpdate } from '../lib/notule'
+import { ConfirmDelete, STATUS_META, StatusDot, StatusPill, btnGhost, btnSecondary, EASE } from '../components/ui'
 import { QuickForm } from '../components/lanes/QuickForm'
 import { DateField } from '../components/fields'
 import { capitalize, formatLong, formatShort, formatTime } from '../lib/format'
@@ -30,6 +30,8 @@ export default function Notule() {
   const besluiten = db.besluiten.filter((b) => b.meetingId === m.id)
   // Lopende acties die tijdens dit overleg een opmerking of statuswijziging kregen
   const updates = actieUpdates(db.acties, m)
+  // Stand van alle acties die liepen ten tijde van dit overleg
+  const actielijst = actielijstOp(db.acties, m, db.categories.map((c) => c.id))
   const usedA = new Set<string>()
   const usedB = new Set<string>()
   const usedU = new Set<string>()
@@ -82,6 +84,10 @@ export default function Notule() {
       restA.forEach((x) => L.push(actieLine(x)))
       updLines(restU)
     }
+    if (actielijst.length) {
+      L.push('', 'ACTIELIJST (stand van zaken)')
+      actielijst.forEach((a) => L.push(`   [${STATUS_META[a.status].label}${a.status === 'afgerond' && a.completedAt && a.completedAt > m.date ? ` op ${formatShort(a.completedAt)}` : ''}] ${a.title}${a.door ? ` — ${a.door}` : ''}${a.deadline ? `, deadline ${formatShort(a.deadline)}` : ''}`))
+    }
     await navigator.clipboard.writeText(L.join('\n'))
     setCopied(true)
   }
@@ -94,7 +100,7 @@ export default function Notule() {
           <div className="flex items-center gap-2">
             <span className="mr-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-faint max-md:hidden"><Pencil className="size-3.5" />Klik op tekst om te bewerken</span>
             <button className={btnSecondary} onClick={copyText}>{copied ? <Check className="size-4 text-rose" strokeWidth={2.6} /> : <Copy className="size-4" />}{copied ? 'Gekopieerd' : 'Kopieer tekst'}</button>
-            <button className={btnSecondary} disabled={busy} onClick={async () => { setBusy(true); try { const [{ downloadNotulePdf }, { logoPngDataUrl }] = await Promise.all([import('../lib/notulePdf'), import('../components/Brand')]); const logo = await logoPngDataUrl(); await downloadNotulePdf({ logo, meeting: m, duration, acties, besluiten, sections: visible, restA, restB, restU }) } finally { setBusy(false) } }}>
+            <button className={btnSecondary} disabled={busy} onClick={async () => { setBusy(true); try { const [{ downloadNotulePdf }, { logoPngDataUrl }] = await Promise.all([import('../lib/notulePdf'), import('../components/Brand')]); const logo = await logoPngDataUrl(); await downloadNotulePdf({ logo, meeting: m, duration, acties, besluiten, sections: visible, restA, restB, restU, actielijst, categoryName: (id: string) => db.categories.find((c) => c.id === id)?.name ?? '' }) } finally { setBusy(false) } }}>
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}{busy ? 'PDF maken…' : 'Download PDF'}
             </button>
           </div>
@@ -152,6 +158,7 @@ export default function Notule() {
               <Updated list={restU} m={m} />
             </section>
           )}
+          {actielijst.length > 0 && <Actielijst list={actielijst} m={m} />}
           <footer className="pt-6 text-xs text-ink-faint">Automatisch opgesteld tijdens het overleg · MT Velserduin</footer>
         </article>
       </div>
@@ -237,7 +244,7 @@ function Rolled({ a, b, m }: { a: Actie[]; b: Besluit[]; m: Meeting }) {
         <div key={x.id} className="group relative flex gap-3 rounded-xl bg-rose-wash px-4 py-3">
           <span className="mt-0.5"><StatusDot status={x.status} onCycle={(s) => setActieStatus(x.id, s)} /></span>
           <div className="min-w-0 flex-1">
-            <p className="text-[0.7188rem] font-semibold text-rose-deep">Actie · {STATUS_META[x.status].label}</p>
+            <p className="flex items-center gap-2 text-[0.7188rem] font-semibold text-rose-deep">Actie <StatusPill status={x.status} size="sm" /></p>
             <Editable value={x.title} onSave={(t) => updateActie(x.id, { title: t })} className="font-semibold" />
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-faint">
               <span className="inline-flex items-center gap-1">Door
@@ -252,6 +259,44 @@ function Rolled({ a, b, m }: { a: Actie[]; b: Besluit[]; m: Meeting }) {
         </div>
       ))}
     </div>
+  )
+}
+
+/* ── Actielijst: stand van alle acties die liepen ten tijde van dit overleg ─ */
+
+function Actielijst({ list, m }: { list: Actie[]; m: Meeting }) {
+  const { setActieStatus, categoryColor, category } = useStore()
+  const tellingen = (['open', 'in_uitvoering', 'afgerond'] as const).map((s) => ({ s, n: list.filter((a) => a.status === s).length })).filter((t) => t.n > 0)
+  return (
+    <section className="border-t border-line py-7">
+      <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xl font-bold tracking-tight">
+        Actielijst
+        <span className="text-sm font-semibold text-ink-faint">{tellingen.map((t) => `${t.n} ${STATUS_META[t.s].label.toLowerCase()}`).join(' · ')}</span>
+      </h2>
+      <p className="mt-1 text-xs text-ink-faint">Alle acties die liepen ten tijde van dit overleg, met hun huidige status.</p>
+      <ul className="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line">
+        {list.map((a) => {
+          const laterAf = a.status === 'afgerond' && a.completedAt && a.completedAt > m.date
+          return (
+            <li key={a.id} className="flex items-start gap-3 px-4 py-2.5">
+              <span className="mt-0.5 no-print"><StatusDot status={a.status} size="size-5" onCycle={(s) => setActieStatus(a.id, s)} /></span>
+              <div className="min-w-0 flex-1">
+                <p className={`text-[0.9375rem] leading-snug font-semibold ${a.status === 'afgerond' ? 'text-ink-faint' : 'text-ink'}`}>{a.title}</p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-faint">
+                  <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full" style={{ background: categoryColor(a.categoryId) }} />{category(a.categoryId)?.name}</span>
+                  {a.door && <span>· {a.door}</span>}
+                  {a.deadline && <span>· deadline {formatShort(a.deadline)}</span>}
+                </p>
+              </div>
+              <span className="flex shrink-0 flex-col items-end gap-0.5">
+                <StatusPill status={a.status} size="sm" />
+                {laterAf && <span className="text-[0.6875rem] text-ink-faint">op {formatShort(a.completedAt!)}</span>}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 

@@ -39,11 +39,11 @@ export function StatusDot({ status, onCycle, size = 'size-6' }: { status: ActieS
   )
 }
 
-export function StatusPill({ status }: { status: ActieStatus }) {
+export function StatusPill({ status, size = 'md' }: { status: ActieStatus; size?: 'sm' | 'md' }) {
   const meta = STATUS_META[status]
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${meta.cls}`}>
-      <StatusIcon status={status} />
+    <span className={`inline-flex items-center rounded-full font-semibold whitespace-nowrap ${size === 'sm' ? 'gap-1 px-2 py-0.5 text-[0.6875rem]' : 'gap-1.5 px-2.5 py-1 text-xs'} ${meta.cls}`}>
+      <StatusIcon status={status} className={size === 'sm' ? 'size-3' : 'size-3.5'} />
       {meta.label}
     </span>
   )

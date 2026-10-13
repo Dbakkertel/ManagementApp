@@ -61,9 +61,21 @@ export interface NotuleData {
   restA: Actie[]
   restB: Besluit[]
   restU: ActieUpdate[]
+  /** Acties die liepen ten tijde van het overleg (huidige status) */
+  actielijst: Actie[]
+  categoryName: (id: string) => string
 }
 
 const STATUS: Record<Actie['status'], string> = { open: 'Open', in_uitvoering: 'In uitvoering', afgerond: 'Afgerond' }
+const STATUS_TAG: Record<Actie['status'], { bg: string; fg: string }> = {
+  open: { bg: '#ffffff', fg: C.soft },
+  in_uitvoering: { bg: '#fde3eb', fg: C.rose },
+  afgerond: { bg: C.okSoft, fg: C.ok },
+}
+function StatusTag({ status }: { status: Actie['status'] }) {
+  const t = STATUS_TAG[status]
+  return <Text style={[s.tag, { backgroundColor: t.bg, color: t.fg, borderWidth: status === 'open' ? 0.6 : 0, borderColor: C.line }]}>{STATUS[status]}</Text>
+}
 
 function Opm({ a, m }: { a: Actie; m: Meeting }) {
   const list = opmerkingenIn(a, m)
@@ -111,7 +123,10 @@ function Rolled({ a, b, m }: { a: Actie[]; b: Besluit[]; m: Meeting }) {
         <View key={x.id} style={[s.box, { backgroundColor: C.roseWash }]} wrap={false}>
           <View style={[s.boxIcon, { backgroundColor: C.rose }]} />
           <View style={{ flex: 1 }}>
-            <Text style={[s.boxLabel, { color: C.rose }]}>Actie · {STATUS[x.status]}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+              <Text style={[s.boxLabel, { color: C.rose }]}>Actie</Text>
+              <StatusTag status={x.status} />
+            </View>
             <Text style={s.boxTitle}>{x.title}</Text>
             <Text style={s.boxMeta}>{[x.door && `Door ${x.door}`, x.deadline && `deadline ${formatShort(x.deadline)}`].filter(Boolean).join(' · ')}</Text>
             <Opm a={x} m={m} />
@@ -171,6 +186,25 @@ function NotuleDoc({ d }: { d: NotuleData }) {
             <Text style={s.h2}>Overig uit dit overleg</Text>
             <Rolled a={d.restA} b={d.restB} m={m} />
             <Updated list={d.restU} m={m} />
+          </View>
+        )}
+
+        {d.actielijst.length > 0 && (
+          <View style={[s.section, { borderBottomWidth: 0 }]}>
+            <Text style={s.h2}>Actielijst</Text>
+            <Text style={s.muted}>Alle acties die liepen ten tijde van dit overleg, met hun huidige status.</Text>
+            {d.actielijst.map((a) => (
+              <View key={a.id} wrap={false} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingVertical: 5, borderBottomWidth: 0.6, borderBottomColor: C.line }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={[s.boxTitle, a.status === 'afgerond' ? { color: C.faint } : {}]}>{a.title}</Text>
+                  <Text style={s.boxMeta}>{[d.categoryName(a.categoryId), a.door, a.deadline && `deadline ${formatShort(a.deadline)}`].filter(Boolean).join(' · ')}</Text>
+                </View>
+                <View style={{ alignItems: 'flex-end', gap: 2 }}>
+                  <StatusTag status={a.status} />
+                  {a.status === 'afgerond' && a.completedAt && a.completedAt > m.date ? <Text style={{ fontSize: 7.5, color: C.faint }}>op {formatShort(a.completedAt)}</Text> : null}
+                </View>
+              </View>
+            ))}
           </View>
         )}
 

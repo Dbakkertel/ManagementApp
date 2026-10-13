@@ -18,3 +18,12 @@ export function actieUpdates(acties: Actie[], m: Meeting): ActieUpdate[] {
     .map((a) => ({ a, opm: opmerkingenIn(a, m) }))
     .filter((u) => u.opm.length > 0)
 }
+
+/** Acties die liepen ten tijde van het overleg: aangemaakt op of vóór de overlegdatum
+ *  en niet al vóór die datum afgerond. De getoonde status is de huidige stand. */
+export function actielijstOp(acties: Actie[], m: Meeting, categoryOrder: string[] = []): Actie[] {
+  const pos = (id: string) => { const i = categoryOrder.indexOf(id); return i === -1 ? 999 : i }
+  return acties
+    .filter((a) => a.createdAt <= m.date && !(a.status === 'afgerond' && a.completedAt && a.completedAt < m.date))
+    .sort((a, b) => pos(a.categoryId) - pos(b.categoryId) || (a.deadline ?? '9999').localeCompare(b.deadline ?? '9999'))
+}
