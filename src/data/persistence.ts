@@ -1,6 +1,7 @@
 import type { Actie, Agendapunt, Besluit, Category, DB, Meeting } from '../types'
 import { seedDB, DB_VERSION } from './seed'
 import { supabase } from '../lib/supabase'
+import { APP } from '../config'
 
 /** Waar de data leeft. De store praat alleen hiermee. */
 export interface Persistence {
@@ -14,7 +15,7 @@ export interface Persistence {
 
 /* ── Lokaal (localStorage) ─────────────────────────────────────── */
 
-export const STORAGE_KEY = 'vergaderapp.velserduin.v6'
+export const STORAGE_KEY = APP.storageKey
 const LEGACY_KEY = 'vergaderapp.velserduin.v5'
 
 export function loadLocalSync(): DB | null {

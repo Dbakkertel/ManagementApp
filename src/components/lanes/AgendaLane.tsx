@@ -10,6 +10,7 @@ import { CategoryChip } from '../CategoryChip'
 import { QuickForm } from './QuickForm'
 import { deadlineLabel, formatShort } from '../../lib/format'
 import { tint } from '../../lib/category'
+import { APP } from '../../config'
 
 export default function AgendaLane({ live, onEnd }: { live?: Meeting; onEnd: () => void }) {
   return live ? <LiveAgenda meeting={live} onEnd={onEnd} /> : <StandingAgenda />
@@ -427,7 +428,7 @@ function StepCard({ meeting: m, section, item, stepNo, stepTotal, onPrev, onNext
             onSubmit={(v) => { const a = addActie({ title: v.title, categoryId: section.categoryId === 'c-opening' || section.categoryId === 'c-rondvraag' ? 'c-overig' : section.categoryId, agendapuntId: item?.agendapuntId, meetingId: m.id, door: v.extra || undefined, deadline: v.date || undefined, toelichting: v.note || undefined }); flash(a.id); setAdding(null) }} />
         )}
         {adding === 'besluit' && (
-          <QuickForm key="besluit" tone="plum" label={item ? 'Besluit uit dit punt' : `Besluit · ${section.title}`} placeholder="Wat heeft het MT besloten?" extraPlaceholder="Onderbouwing (optioneel)" submitLabel="Besluit vastleggen" onCancel={() => setAdding(null)}
+          <QuickForm key="besluit" tone="plum" label={item ? 'Besluit uit dit punt' : `Besluit · ${section.title}`} placeholder={`Wat heeft ${APP.group} besloten?`} extraPlaceholder="Onderbouwing (optioneel)" submitLabel="Besluit vastleggen" onCancel={() => setAdding(null)}
             onSubmit={(v) => { const b = addBesluit({ title: v.title, categoryId: section.categoryId === 'c-opening' || section.categoryId === 'c-rondvraag' ? 'c-overig' : section.categoryId, agendapuntId: item?.agendapuntId, meetingId: m.id, toelichting: v.extra || undefined }); flash(b.id); setAdding(null) }} />
         )}
       </AnimatePresence>

@@ -8,6 +8,7 @@ import { useTafel, type DetailRef } from './tafel-context'
 import { ConfirmDelete, STATUS_META, StatusIcon, inputQuiet } from './ui'
 import { DateField, SelectField } from './fields'
 import { tint } from '../lib/category'
+import { APP } from '../config'
 import { capitalize, deadlineLabel, formatLong, formatShort } from '../lib/format'
 
 // Apple-achtige sheet: veer zonder overshoot, 1:1 slepen naar rechts, sluiten op snelheid of afstand
@@ -273,7 +274,7 @@ function ActieSheet({ a, onClose }: { a: Actie; onClose: () => void }) {
                   <div className="min-w-0 flex-1 pb-1">
                     <p className="flex items-center gap-1.5 text-[0.6875rem] font-semibold text-ink-faint">
                       <DateField variant="chip" value={o.date.slice(0, 10)} onChange={(v) => v && updateOpmerking(a.id, o.id, { date: v })} clearable={false} quickPicks={false} icon={false} />
-                      {o.meetingId && <span className="rounded bg-rose-soft px-1.5 py-px text-[0.625rem] font-bold text-rose-deep">MT-overleg</span>}
+                      {o.meetingId && <span className="rounded bg-rose-soft px-1.5 py-px text-[0.625rem] font-bold text-rose-deep">{APP.meetingTitle}</span>}
                     </p>
                     <textarea defaultValue={o.text} rows={1} onBlur={(e) => { const t = e.target.value.trim(); if (t && t !== o.text) updateOpmerking(a.id, o.id, { text: t }) }} className="-mx-1 w-[calc(100%+0.5rem)] resize-none rounded-md bg-transparent px-1 text-sm text-ink transition-colors hover:bg-ground focus:bg-ground focus:outline-none" />
                   </div>

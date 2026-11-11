@@ -12,7 +12,8 @@ import type {
   MeetingSection,
   Opmerking,
 } from '../types'
-import { seedDB } from './seed'
+import { emptyDB, seedDB } from './seed'
+import { APP } from '../config'
 import { todayISO, uid } from '../lib/format'
 import { loadLocalSync, persistence, saveLocalSync } from './persistence'
 import { cloudMode } from '../lib/supabase'
@@ -143,8 +144,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           lastSaved.current = remote
           setDb(remote)
         } else {
-          await persistence.save(null, dbRef.current)
-          lastSaved.current = dbRef.current
+          // Nieuwe, lege database: schoon beginnen met alleen de agenda-indeling (geen demodata)
+          const start = emptyDB()
+          await persistence.save(null, start)
+          lastSaved.current = start
+          setDb(start)
         }
         setReady(true)
       })
@@ -310,7 +314,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         }))
         const m: Meeting = {
           id: uid(),
-          title: 'MT-overleg',
+          title: APP.meetingTitle,
           date: todayISO(),
           status: 'actief',
           startedAt: new Date().toISOString(),

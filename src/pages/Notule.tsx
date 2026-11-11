@@ -10,6 +10,7 @@ import { QuickForm } from '../components/lanes/QuickForm'
 import { DateField } from '../components/fields'
 import { capitalize, formatLong, formatShort, formatTime } from '../lib/format'
 import { BrandMark } from '../components/Brand'
+import { APP } from '../config'
 
 export default function Notule() {
   const { id } = useParams()
@@ -159,7 +160,7 @@ export default function Notule() {
             </section>
           )}
           {actielijst.length > 0 && <Actielijst list={actielijst} m={m} />}
-          <footer className="pt-6 text-xs text-ink-faint">Automatisch opgesteld tijdens het overleg · MT Velserduin</footer>
+          <footer className="pt-6 text-xs text-ink-faint">Automatisch opgesteld tijdens het overleg · {APP.name}</footer>
         </article>
       </div>
     </div>

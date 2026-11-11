@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Gavel, ListTodo, MessagesSquare, Play, X } from 'lucide-react'
 import { EASE, btnPrimary } from './ui'
+import { APP } from '../config'
 
 const steps = [
   { icon: MessagesSquare, tone: 'bg-ink text-blush', title: 'Agenda', text: 'Links staat wat er op tafel ligt: een vaste basisagenda met daarin losse agendapunten per categorie. Een punt blijft staan tot het is afgehandeld.' },
   { icon: Play, tone: 'bg-rose text-white', title: 'Vergaderen', text: 'Eén klik op “Vergadering starten”. De agendabaan wordt de vergadering: je loopt punt voor punt, typt mee, en legt per punt vast wat eruit volgt.' },
   { icon: ListTodo, tone: 'bg-rose-soft text-rose-deep', title: 'Acties', text: 'Alles wat gedaan moet worden, met door en deadline. Nieuwe acties rollen tijdens het overleg zichtbaar deze baan in. Klik op de dot om de status te wisselen.' },
-  { icon: Gavel, tone: 'bg-plum text-blush', title: 'Besluiten', text: 'Wat het MT heeft vastgesteld, met datum en herkomst. Aan het eind staat de notule klaar, met per agendapunt wat er besproken, besloten en afgesproken is.' },
+  { icon: Gavel, tone: 'bg-plum text-blush', title: 'Besluiten', text: `Wat ${APP.group} heeft vastgesteld, met datum en herkomst. Aan het eind staat de notule klaar, met per agendapunt wat er besproken, besloten en afgesproken is.` },
 ]
 
 export default function Guide({ open, onClose }: { open: boolean; onClose: () => void }) {

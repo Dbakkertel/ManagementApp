@@ -5,6 +5,7 @@ import geist700 from '@fontsource/geist/files/geist-latin-700-normal.woff?url'
 import type { Actie, Besluit, Meeting, MeetingItem, MeetingSection } from '../types'
 import { capitalize, formatLong, formatShort, formatTime } from './format'
 import { opmerkingenIn, type ActieUpdate } from './notule'
+import { APP } from '../config'
 
 Font.register({
   family: 'Geist',
@@ -140,7 +141,7 @@ function Rolled({ a, b, m }: { a: Actie[]; b: Besluit[]; m: Meeting }) {
 function NotuleDoc({ d }: { d: NotuleData }) {
   const m = d.meeting
   return (
-    <Document title={`Notule ${m.title} ${m.date}`} author="MT Velserduin" language="nl">
+    <Document title={`Notule ${m.title} ${m.date}`} author={APP.name} language="nl">
       <Page size="A4" style={s.page}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
           <View style={{ flex: 1 }}>
@@ -209,7 +210,7 @@ function NotuleDoc({ d }: { d: NotuleData }) {
         )}
 
         <View style={s.footer} fixed>
-          <Text>MT Velserduin · notule {formatShort(m.date)}</Text>
+          <Text>{APP.name} · notule {formatShort(m.date)}</Text>
           <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
         </View>
       </Page>
@@ -222,7 +223,7 @@ export async function downloadNotulePdf(d: NotuleData): Promise<void> {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `Notule MT-overleg ${d.meeting.date}.pdf`
+  a.download = `Notule ${d.meeting.title} ${d.meeting.date}.pdf`
   document.body.appendChild(a)
   a.click()
   a.remove()

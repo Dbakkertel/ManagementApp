@@ -8,6 +8,7 @@ import { EASE, SPRING, iconBtn } from '../ui'
 import { CollapsibleGroup, Lane, LaneSectionTitle, LaneToggle, MeetingBox, useOpenGroups, usePersisted } from './Lane'
 import { CategoryChip } from '../CategoryChip'
 import { QuickForm } from './QuickForm'
+import { APP } from '../../config'
 import { formatMonth, formatShort } from '../../lib/format'
 
 type Grouping = 'categorie' | 'datum'
@@ -37,7 +38,7 @@ export default function BesluitenLane() {
       title="Besluiten"
       icon={<Gavel className="size-4" strokeWidth={2.2} />}
       accent="plum"
-      subtitle="Wat het MT heeft vastgesteld"
+      subtitle={`Wat ${APP.group} heeft vastgesteld`}
       count={sorted.length}
       actions={
         <>

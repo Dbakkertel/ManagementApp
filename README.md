@@ -33,3 +33,24 @@ De datalaag zit in `src/data/persistence.ts`: dezelfde interface voor localStora
 Vite · React · TypeScript · Tailwind CSS v4 · framer-motion · @react-pdf/renderer
 
 Zie `PRODUCT.md` en `DESIGN.md` voor de productafspraken en het designsysteem.
+
+## Een tweede vergadering
+
+Elke vergadering is een eigen Vercel-project met een eigen Supabase-database, op dezelfde code uit deze repo. Een verbetering die je pusht, komt automatisch in alle vergaderingen.
+
+1. **Supabase**: maak een nieuw project en voer `supabase/schema.sql` uit in de SQL-editor.
+2. **Vercel**: Add New → Project → importeer deze repo nog een keer, met een andere projectnaam (die bepaalt de link, bijv. `teamoverleg-velserduin.vercel.app`).
+3. Zet bij dat project deze environment variables:
+
+| Variabele | Voorbeeld |
+|---|---|
+| `VITE_SUPABASE_URL` | URL van het nieuwe Supabase-project |
+| `VITE_SUPABASE_ANON_KEY` | anon key van het nieuwe Supabase-project |
+| `VITE_APP_NAME` | Teamoverleg Velserduin |
+| `VITE_MEETING_TITLE` | Teamoverleg |
+| `VITE_GROUP` | het team (in zinnen als "Wat het team heeft vastgesteld") |
+| `VITE_APP_SUBTITLE` | optioneel, standaard "Actie- & besluitenlijst" |
+
+4. Deploy. Bij de eerste keer openen start de lege database met alleen de agenda-indeling, zonder voorbeelddata.
+
+Zonder deze variabelen is de app de MT-versie van Velserduin, zoals het bestaande project.

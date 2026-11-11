@@ -8,6 +8,12 @@ function iso(daysFromNow: number): string {
 
 export const DB_VERSION = 6
 
+/** Schone start voor een nieuwe vergadering: alleen de agenda-indeling. */
+export function emptyDB(): DB {
+  const { categories } = seedDB()
+  return { version: DB_VERSION, categories, agendapunten: [], acties: [], besluiten: [], meetings: [] }
+}
+
 export function seedDB(): DB {
   return {
     version: DB_VERSION,

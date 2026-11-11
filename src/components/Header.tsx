@@ -9,6 +9,7 @@ import { elapsed, formatShort, relativeDay } from '../lib/format'
 import { openCommandPalette } from './CommandPalette'
 import { DateField, Popover } from './fields'
 import { BrandMark } from './Brand'
+import { APP } from '../config'
 
 const isMac = typeof navigator !== 'undefined' && navigator.platform.toLowerCase().includes('mac')
 
@@ -37,8 +38,8 @@ export default function Header({
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
           <BrandMark className="size-9" />
           <span className="max-md:hidden">
-            <span className="block text-sm leading-tight font-bold">MT Velserduin</span>
-            <span className="block text-[0.6875rem] leading-tight text-ink-faint">Actie- & besluitenlijst</span>
+            <span className="block text-sm leading-tight font-bold">{APP.name}</span>
+            <span className="block text-[0.6875rem] leading-tight text-ink-faint">{APP.subtitle}</span>
           </span>
         </Link>
 
