@@ -28,7 +28,10 @@ function plusDays(n: number): string {
 }
 
 function load(): DB {
-  return loadLocalSync() ?? seedDB()
+  const cached = loadLocalSync()
+  if (cached) return cached
+  // Met een gedeelde database komt de stand uit Supabase; nooit met demodata beginnen.
+  return cloudMode ? emptyDB() : seedDB()
 }
 
 /** Supabase-fouten zijn gewone objecten met .message, geen Error-instanties. */

@@ -16,7 +16,9 @@ export interface Persistence {
 /* ── Lokaal (localStorage) ─────────────────────────────────────── */
 
 export const STORAGE_KEY = APP.storageKey
-const LEGACY_KEY = 'vergaderapp.velserduin.v5'
+// Alleen de oorspronkelijke MT-versie van Velserduin migreert uit de v5-cache;
+// een andere vergadering met een eigen sleutel begint schoon.
+const LEGACY_KEY = STORAGE_KEY === 'vergaderapp.velserduin.v6' ? 'vergaderapp.velserduin.v5' : null
 
 export function loadLocalSync(): DB | null {
   try {
@@ -26,7 +28,7 @@ export function loadLocalSync(): DB | null {
       if (parsed.version === DB_VERSION) return parsed
     }
     // Eerdere opzet zonder categoriekleuren: kleuren erbij, rest behouden
-    const legacy = localStorage.getItem(LEGACY_KEY)
+    const legacy = LEGACY_KEY ? localStorage.getItem(LEGACY_KEY) : null
     if (legacy) {
       const old = JSON.parse(legacy) as DB
       const fresh = seedDB()

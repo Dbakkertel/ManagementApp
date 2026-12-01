@@ -96,11 +96,18 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
--- Realtime: wijzigingen van collega's direct in beeld
+-- Realtime: wijzigingen van collega's direct in beeld.
+-- Lukt dit niet (de publicatie is in nieuwere projecten eigendom van supabase_admin),
+-- dan slaan we het over: de app werkt dan zonder live-updates, de rest blijft staan.
 do $$ declare t text; begin
   foreach t in array array['settings','categories','agendapunten','acties','besluiten','meetings'] loop
     begin
       execute format('alter publication supabase_realtime add table public.%I', t);
-    exception when duplicate_object then null; end;
+    exception when others then
+      raise notice 'realtime overgeslagen voor %: %', t, sqlerrm;
+    end;
   end loop;
 end $$;
+
+-- PostgREST meteen laten weten dat de tabellen er zijn
+notify pgrst, 'reload schema';
